@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>考试复习资源索引 | Exam Review Index</title>
-    <meta name="description" content="个人考试复习资料库 - 政治学、国际关系、政治经济学与自然辩证法">
+    <title>社科与金融工作台 | Academic Hub</title>
+    <meta name="description" content="个人社科与金融知识库工作台：宏观与美股金融实时看板、互动研学页游、政治学、国际关系、国际政治经济学（IPE）与通识复习资料">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
-    <!-- 关键主题脚本：首帧渲染前确定深浅色，避免闪烁 -->
+    <!-- 首帧前确定深浅色，避免闪烁 -->
     <script>
         (function () {
             try {
@@ -19,1639 +19,2654 @@
         })();
     </script>
 
-    <!-- 背景图预加载，避免长时间白底 -->
-    <link rel="preload" as="image" href="assets/bg.png">
-
     <!-- Google Fonts (non-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" media="print" onload="this.media='all'"
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
     <noscript>
         <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
     </noscript>
 
     <style>
-        /* ============ 设计变量 ============ */
+        /* ============ 纸墨工作台设计变量 ============ */
         :root {
-            --primary: #6366f1;
-            --secondary: #a855f7;
-            --accent: #3b82f6;
+            --bg: #f6f4ef;
+            --sidebar-bg: #efece4;
+            --surface: #ffffff;
+            --surface-soft: #faf8f3;
+            --surface-hover: #f7f4ec;
+            --border: #e5e0d5;
+            --border-strong: #d3cbbd;
 
-            --bg: #e9edf6;
-            --scrim: rgba(238, 241, 248, 0.55);
-            --aurora-1: rgba(99, 102, 241, 0.16);
-            --aurora-2: rgba(168, 85, 247, 0.14);
-            --aurora-3: rgba(59, 130, 246, 0.12);
+            --ink: #1a1f2b;
+            --ink-2: #4f586b;
+            --ink-3: #828a9b;
 
-            --card-bg: rgba(255, 255, 255, 0.78);
-            --card-bg-hover: rgba(255, 255, 255, 0.92);
-            --toolbar-bg: rgba(255, 255, 255, 0.78);
-            --border: rgba(15, 23, 42, 0.09);
-            --border-strong: rgba(15, 23, 42, 0.16);
+            --accent: #3730a3;
+            --accent-soft: #eef2ff;
+            --emerald: #047857;
+            --emerald-soft: #ecfdf5;
+            --amber: #c2410c;
+            --amber-soft: #fff7ed;
+            --brass: #a16207;
+            --brass-soft: #fefce8;
+            --blue: #1d4ed8;
+            --blue-soft: #eff6ff;
+            --crimson: #9b1c1c;
+            --crimson-soft: #fef2f2;
 
-            --text-main: #0f172a;
-            --text-muted: #55617a;
+            --mark: rgba(234, 179, 8, 0.34);
+            --shadow-xs: 0 1px 2px rgba(26, 31, 43, 0.04);
+            --shadow-sm: 0 2px 8px rgba(26, 31, 43, 0.06);
+            --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.22), 0 0 0 1px var(--border-strong);
 
-            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 20px -10px rgba(15, 23, 42, 0.14);
-            --shadow-lg: 0 4px 8px rgba(15, 23, 42, 0.05), 0 20px 44px -16px rgba(15, 23, 42, 0.24);
-            --mark: rgba(99, 102, 241, 0.30);
+            --sidebar-w: 256px;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --radius-sm: 7px;
 
-            --radius-lg: 20px;
-            --radius-md: 14px;
+            --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'Noto Serif SC', Georgia, serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
             color-scheme: light;
         }
 
         :root[data-theme="dark"] {
-            --bg: #0a0f1f;
-            --scrim: rgba(7, 10, 22, 0.66);
-            --aurora-1: rgba(99, 102, 241, 0.20);
-            --aurora-2: rgba(168, 85, 247, 0.16);
-            --aurora-3: rgba(59, 130, 246, 0.14);
+            --bg: #111318;
+            --sidebar-bg: #161920;
+            --surface: #1b1f28;
+            --surface-soft: #171a22;
+            --surface-hover: #222733;
+            --border: #2a303d;
+            --border-strong: #394152;
 
-            --card-bg: rgba(22, 30, 53, 0.62);
-            --card-bg-hover: rgba(30, 40, 68, 0.78);
-            --toolbar-bg: rgba(14, 20, 38, 0.80);
-            --border: rgba(148, 163, 184, 0.16);
-            --border-strong: rgba(148, 163, 184, 0.28);
+            --ink: #eceef2;
+            --ink-2: #a0a8b8;
+            --ink-3: #6c7486;
 
-            --text-main: #e8edf7;
-            --text-muted: #97a4bf;
+            --accent: #818cf8;
+            --accent-soft: rgba(129, 140, 248, 0.14);
+            --emerald: #34d399;
+            --emerald-soft: rgba(52, 211, 153, 0.14);
+            --amber: #fb923c;
+            --amber-soft: rgba(251, 146, 60, 0.14);
+            --brass: #eab308;
+            --brass-soft: rgba(234, 179, 8, 0.14);
+            --blue: #60a5fa;
+            --blue-soft: rgba(96, 165, 250, 0.14);
+            --crimson: #f87171;
+            --crimson-soft: rgba(248, 113, 113, 0.14);
 
-            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px -10px rgba(0, 0, 0, 0.5);
-            --shadow-lg: 0 4px 10px rgba(0, 0, 0, 0.35), 0 22px 46px -16px rgba(0, 0, 0, 0.6);
-            --mark: rgba(129, 140, 248, 0.45);
+            --mark: rgba(234, 179, 8, 0.32);
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+            --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
+            --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border-strong);
             color-scheme: dark;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
         [hidden] { display: none !important; }
 
         html {
             scroll-behavior: smooth;
-            overflow-x: clip;
+            background: var(--bg);
         }
 
         body {
-            font-family: 'Outfit', 'Noto Sans SC', sans-serif;
+            font-family: var(--font-sans);
             background: var(--bg);
+            color: var(--ink);
             min-height: 100vh;
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 0 20px 40px;
-            overflow-x: clip;
-            transition: background-color 0.3s ease, color 0.3s ease;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
-        /* 背景图层 1：照片（失败时露出下层渐变兜底） */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background:
-                url('assets/bg.png') no-repeat center center / cover,
-                linear-gradient(160deg, #dfe5f2 0%, #cdd6ea 45%, #b9c6e2 100%);
-        }
-
-        :root[data-theme="dark"] body::before {
-            background:
-                url('assets/bg.png') no-repeat center center / cover,
-                linear-gradient(160deg, #141b30 0%, #0d1326 50%, #090e1d 100%);
-        }
-
-        /* 背景图层 2：柔光罩 + 极光色晕染，保证内容可读 */
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            background:
-                radial-gradient(circle at 18% 22%, var(--aurora-1) 0%, transparent 42%),
-                radial-gradient(circle at 82% 72%, var(--aurora-2) 0%, transparent 42%),
-                radial-gradient(circle at 55% 100%, var(--aurora-3) 0%, transparent 46%),
-                var(--scrim);
-            backdrop-filter: blur(6px) saturate(1.05);
-            -webkit-backdrop-filter: blur(6px) saturate(1.05);
-        }
-
-        .container {
-            max-width: 1120px;
-            width: 100%;
-            z-index: 1;
-        }
-
-        /* ============ 页头 ============ */
-        header {
-            text-align: center;
-            padding: clamp(56px, 9vh, 96px) 0 34px;
-            animation: fadeInDown 0.7s ease-out;
-        }
-
-        .kicker {
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 3.5px;
-            color: var(--text-muted);
-            margin-bottom: 14px;
-        }
-
-        h1 {
-            font-size: clamp(2.5rem, 6vw, 3.5rem);
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 14px;
-            letter-spacing: -1px;
-        }
-
-        .subtitle {
-            font-size: 1.05rem;
-            color: var(--text-main);
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            margin-bottom: 18px;
-        }
-
-        .stats {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            padding: 8px 18px;
-            border-radius: 50px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .stats b { color: var(--primary); font-weight: 700; }
-        .stats .dot { opacity: 0.45; }
-
-        /* ============ 吸顶工具栏（搜索 + 分类） ============ */
-        .sticky-sentinel { height: 1px; }
-
-        .toolbar {
-            position: sticky;
-            top: 10px;
-            z-index: 50;
-            background: var(--toolbar-bg);
-            backdrop-filter: blur(18px) saturate(1.2);
-            -webkit-backdrop-filter: blur(18px) saturate(1.2);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 12px;
-            margin-bottom: 36px;
-            transition: box-shadow 0.25s ease, border-color 0.25s ease;
-            animation: fadeInUp 0.7s ease-out 0.15s backwards;
-        }
-
-        .toolbar.is-stuck {
-            box-shadow: var(--shadow-lg);
-            border-color: var(--border-strong);
-        }
-
-        .search-box {
-            position: relative;
-            max-width: 620px;
-            margin: 0 auto 10px;
-        }
-
-        .search-box svg.search-ico {
-            position: absolute;
-            left: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 18px;
-            height: 18px;
-            color: var(--text-muted);
-            pointer-events: none;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 12px 74px 12px 44px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 0.95rem;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .search-input::placeholder { color: var(--text-muted); opacity: 0.75; }
-
-        .search-input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
-        }
-
-        .search-clear {
-            position: absolute;
-            right: 40px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 26px;
-            height: 26px;
-            border: none;
-            border-radius: 50%;
-            background: var(--border);
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            line-height: 1;
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-
-        .search-clear:hover { background: var(--border-strong); color: var(--text-main); }
-        .search-clear.show { display: inline-flex; }
-
-        .search-kbd {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-family: inherit;
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            border: 1px solid var(--border-strong);
-            border-radius: 6px;
-            padding: 2px 7px;
-            pointer-events: none;
-        }
-
-        @media (hover: none) { .search-kbd { display: none; } }
-
-        /* Tab 栏 */
-        .tab-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .tab-btn {
-            padding: 8px 14px;
-            border-radius: 50px;
-            border: 1px solid var(--border);
-            background: transparent;
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 0.86rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.22s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-        }
-
-        .tab-btn:hover {
-            border-color: var(--primary);
-            transform: translateY(-1px);
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            border-color: transparent;
-            box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 38%, transparent);
-        }
-
-        .tab-count {
-            font-size: 0.68rem;
-            font-weight: 700;
-            background: var(--border);
-            color: var(--text-muted);
-            padding: 1px 7px;
-            border-radius: 20px;
-            min-width: 20px;
-            text-align: center;
-        }
-
-        .tab-btn.active .tab-count {
-            background: rgba(255, 255, 255, 0.26);
-            color: #fff;
-        }
-
-        /* 搜索结果提示条 */
-        .result-info {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            margin: -18px 0 26px;
-            animation: fadeInUp 0.3s ease-out;
-        }
-
-        .result-info b { color: var(--primary); }
-
-        .result-reset {
-            border: 1px solid var(--border-strong);
-            background: var(--card-bg);
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 0.8rem;
-            padding: 4px 12px;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .result-reset:hover { border-color: var(--primary); color: var(--primary); }
-
-        /* ============ 分区 ============ */
-        .category-section { margin-bottom: 46px; }
-
-        .section-head {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
-            padding-left: 14px;
-            position: relative;
-        }
-
-        .section-head::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 4px;
-            height: 22px;
-            background: linear-gradient(to bottom, var(--sec, var(--primary)), color-mix(in srgb, var(--sec, var(--primary)) 45%, transparent));
-            border-radius: 10px;
-        }
-
-        .section-head .sec-emoji { font-size: 1.25rem; }
-
-        .category-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-        }
-
-        .section-count {
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--sec, var(--primary));
-            background: color-mix(in srgb, var(--sec, var(--primary)) 12%, transparent);
-            padding: 2px 9px;
-            border-radius: 20px;
-        }
-
-        .section-line {
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(to right, var(--border-strong), transparent);
-        }
-
-        /* ============ 卡片网格 ============ */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 18px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 22px;
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            flex-direction: column;
-            box-shadow: var(--shadow-sm);
-            position: relative;
-            transition: transform 0.25s ease, box-shadow 0.25s ease,
-                border-color 0.25s ease, background 0.25s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: color-mix(in srgb, var(--sec, var(--primary)) 55%, transparent);
-            background: var(--card-bg-hover);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .card:focus-visible {
-            outline: 2px solid var(--primary);
-            outline-offset: 3px;
-        }
-
-        /* 高亮卡片（替代原 inline style） */
-        .card.hl {
-            border-color: color-mix(in srgb, var(--hl, var(--primary)) 42%, transparent);
-            background:
-                linear-gradient(color-mix(in srgb, var(--hl, var(--primary)) 7%, transparent),
-                    color-mix(in srgb, var(--hl, var(--primary)) 7%, transparent)),
-                var(--card-bg);
-        }
-
-        .card-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: color-mix(in srgb, var(--sec, var(--primary)) 12%, transparent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-            font-size: 1.35rem;
-            flex-shrink: 0;
-        }
-
-        .card.hl .card-icon {
-            background: var(--hl, var(--primary));
-            color: #fff;
-        }
-
-        .card-title {
-            font-size: 1.08rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-            line-height: 1.45;
-            color: var(--text-main);
-        }
-
-        .card-desc {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            line-height: 1.65;
-            margin-bottom: 16px;
-        }
-
-        .card-foot {
-            margin-top: auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .card-tag {
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 3px 10px;
-            border-radius: 6px;
-            background: color-mix(in srgb, var(--sec, var(--primary)) 11%, transparent);
-            color: var(--sec, var(--primary));
-            white-space: nowrap;
-        }
-
-        .card-go {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            transition: color 0.2s ease, transform 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .card:hover .card-go {
-            color: var(--sec, var(--primary));
-            transform: translateX(3px);
-        }
+        button, input { font-family: inherit; }
 
         mark {
             background: var(--mark);
             color: inherit;
             border-radius: 3px;
-            padding: 0 1px;
+            padding: 0 2px;
         }
 
-        /* 精选横幅卡（播客） */
-        .card--featured {
-            grid-column: 1 / -1;
-            flex-direction: row;
-            align-items: center;
-            gap: 22px;
-            padding: 26px 30px;
-            background:
-                linear-gradient(135deg,
-                    color-mix(in srgb, var(--sec, var(--primary)) 13%, transparent),
-                    color-mix(in srgb, var(--secondary) 10%, transparent)),
-                var(--card-bg);
-            border-color: color-mix(in srgb, var(--sec, var(--primary)) 45%, transparent);
+        /* ============ 整体工作台双栏布局 ============ */
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
         }
 
-        .card--featured .card-icon {
-            width: 62px;
-            height: 62px;
-            font-size: 1.9rem;
-            margin-bottom: 0;
-            background: linear-gradient(135deg, var(--sec, var(--primary)), var(--secondary));
-            color: #fff;
-        }
-
-        .card--featured .card-title { font-size: 1.3rem; }
-        .card--featured .card-body { flex: 1; }
-        .card--featured .card-desc { margin-bottom: 12px; }
-
-        .badge {
-            display: inline-block;
-            vertical-align: 2px;
-            font-size: 0.66rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            color: #fff;
-            background: linear-gradient(135deg, var(--sec, var(--primary)), var(--secondary));
-            padding: 3px 9px;
-            border-radius: 6px;
-            margin-left: 8px;
-        }
-
-        /* ============ 空状态 ============ */
-        .empty-state {
-            display: none;
-            text-align: center;
-            padding: 70px 20px;
-            animation: fadeInUp 0.35s ease-out;
-        }
-
-        .empty-state.show { display: block; }
-        .empty-state .emo { font-size: 3rem; margin-bottom: 16px; }
-        .empty-state h3 { font-size: 1.15rem; margin-bottom: 8px; }
-        .empty-state p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
-
-        .empty-state button {
-            border: none;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            font-family: inherit;
-            font-size: 0.9rem;
-            font-weight: 600;
-            padding: 10px 26px;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .empty-state button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 40%, transparent);
-        }
-
-        /* ============ 页脚 ============ */
-        footer {
-            margin-top: 56px;
-            padding: 34px 0 8px;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            border-top: 1px solid var(--border);
-            width: 100%;
-            max-width: 1120px;
-            line-height: 2;
-        }
-
-        footer .motto {
-            font-weight: 700;
-            letter-spacing: 2.5px;
-            font-size: 0.8rem;
-            color: var(--text-main);
-        }
-
-        footer a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        footer a:hover { text-decoration: underline; }
-
-        #busuanzi_container {
-            font-size: 0.76rem;
-            opacity: 0.75;
-        }
-
-        /* ============ 悬浮控件 ============ */
-        .theme-toggle,
-        .to-top {
+        /* ============ 左侧固定导航栏 ============ */
+        .sidebar {
             position: fixed;
-            z-index: 100;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: var(--toolbar-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border-strong);
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-w);
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 60;
+            transition: transform 0.24s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .sidebar-top {
+            padding: 18px 16px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+            margin-bottom: 14px;
+        }
+
+        .brand-mark {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: var(--ink);
+            color: var(--bg);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 0.95rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-family: var(--font-serif);
+            font-size: 1.02rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            line-height: 1.2;
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            color: var(--ink-3);
+            margin-top: 2px;
+        }
+
+        .cmd-trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--ink-3);
+            font-size: 0.82rem;
             cursor: pointer;
+            transition: border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .cmd-trigger:hover {
+            border-color: var(--accent);
+            color: var(--ink-2);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .cmd-trigger-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .cmd-trigger svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .kbd {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--ink-3);
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 1px 5px;
+            line-height: 1.4;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px 10px 16px;
+        }
+
+        .nav-group {
+            margin-bottom: 16px;
+        }
+
+        .nav-group-label {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--ink-3);
+            padding: 0 10px 6px;
+        }
+
+        .nav-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 10px;
+            margin-bottom: 2px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--ink-2);
+            font-size: 0.86rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-item:hover {
+            background: color-mix(in srgb, var(--ink) 5%, transparent);
+            color: var(--ink);
+        }
+
+        .nav-item.active {
+            background: var(--surface);
+            color: var(--ink);
+            font-weight: 600;
+            box-shadow: var(--shadow-xs), inset 0 0 0 1px var(--border);
+        }
+
+        .nav-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--c, var(--ink-3));
+            flex-shrink: 0;
+        }
+
+        .nav-emoji {
+            width: 18px;
+            text-align: center;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+        }
+
+        .nav-label {
+            flex: 1;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nav-count {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-3);
+            padding: 0 4px;
+        }
+
+        .nav-item.active .nav-count {
+            color: var(--ink-2);
+        }
+
+        .sidebar-footer {
+            padding: 12px 14px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: var(--ink-3);
+        }
+
+        .sidebar-footer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .theme-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 9px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--ink-2);
+            font-size: 0.76rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--ink);
+        }
+
+        .theme-btn svg { width: 14px; height: 14px; }
+        .theme-btn .ico-sun { display: none; }
+        [data-theme="dark"] .theme-btn .ico-sun { display: block; }
+        [data-theme="dark"] .theme-btn .ico-moon { display: none; }
+
+        .friend-link {
+            color: var(--ink-2);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .friend-link:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .visit-stat {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--ink-3);
+        }
+
+        /* 移动端顶栏与遮罩 */
+        .mobile-header {
+            display: none;
+            position: sticky;
+            top: 0;
+            z-index: 45;
+            background: color-mix(in srgb, var(--bg) 92%, transparent);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 14px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .icon-btn svg { width: 17px; height: 17px; }
+
+        .mobile-brand {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 0.98rem;
+            flex: 1;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 55;
+        }
+
+        .sidebar-backdrop.show { display: block; }
+
+        /* ============ 右侧主工作区 ============ */
+        .main-pane {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            min-width: 0;
+            padding: 26px 34px 64px;
+        }
+
+        .workspace-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        /* 顶部上下文栏 */
+        .ws-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 22px;
+        }
+
+        .ws-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--ink-3);
+            margin-bottom: 5px;
+        }
+
+        .ws-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.25;
+        }
+
+        .ws-desc {
+            font-size: 0.86rem;
+            color: var(--ink-2);
+            margin-top: 4px;
+        }
+
+        .ws-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-pills {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--sidebar-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 3px;
+        }
+
+        .pill-btn {
+            border: none;
+            background: transparent;
+            color: var(--ink-2);
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .pill-btn:hover { color: var(--ink); }
+
+        .pill-btn.active {
+            background: var(--surface);
+            color: var(--ink);
+            font-weight: 600;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .view-toggle {
+            display: inline-flex;
+            background: var(--sidebar-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .view-btn {
+            border: none;
+            background: transparent;
+            color: var(--ink-3);
+            width: 30px;
+            height: 27px;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .view-btn:hover { color: var(--ink); }
+
+        .view-btn.active {
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .view-btn svg { width: 15px; height: 15px; }
+
+        /* ============ 总览 Bento 指挥舱 ============ */
+        .bento-wrap {
+            margin-bottom: 28px;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1.28fr 1fr;
+            gap: 14px;
+        }
+
+        .bento-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .bento-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .bento-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .bento-sub {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-3);
+        }
+
+        /* 题库真实进度列表 */
+        .progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .progress-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 92px 58px;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            text-decoration: none;
+            color: inherit;
+            background: var(--surface-soft);
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .progress-row:hover {
+            border-color: var(--border-strong);
+            background: var(--surface-hover);
+        }
+
+        .progress-name {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .progress-meta {
+            font-size: 0.71rem;
+            color: var(--ink-3);
+            margin-top: 1px;
+        }
+
+        .progress-bar-track {
+            height: 6px;
+            border-radius: 99px;
+            background: var(--border);
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: var(--emerald);
+            transition: width 0.35s ease;
+        }
+
+        .progress-num {
+            font-family: var(--font-mono);
+            font-size: 0.73rem;
+            color: var(--ink-2);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .bento-right {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .quick-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .quick-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            background: var(--surface-soft);
+            text-decoration: none;
+            color: inherit;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .quick-row:hover {
+            border-color: var(--border-strong);
+            background: var(--surface-hover);
+        }
+
+        .quick-ico {
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .quick-name {
+            flex: 1;
+            min-width: 0;
+            font-size: 0.81rem;
+            font-weight: 500;
+            color: var(--ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .quick-tag {
+            font-size: 0.68rem;
+            color: var(--ink-3);
+            flex-shrink: 0;
+        }
+
+        .quick-empty {
+            font-size: 0.78rem;
+            color: var(--ink-3);
+            line-height: 1.55;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px dashed var(--border);
+            background: var(--surface-soft);
+        }
+
+        .bento-link {
+            border: none;
+            background: transparent;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-3);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .bento-link:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* ============ 分类分区 ============ */
+        .section-block {
+            margin-bottom: 30px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+
+        .section-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--sec, var(--accent));
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .section-count {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-3);
+            background: var(--sidebar-bg);
+            border: 1px solid var(--border);
+            padding: 1px 8px;
+            border-radius: 99px;
+        }
+
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* ============ 列表视图（默认高密度目录） ============ */
+        .resource-list {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .res-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.14s ease;
+            position: relative;
+        }
+
+        .res-row:last-child { border-bottom: none; }
+        .res-row:hover { background: var(--surface-hover); }
+
+        .res-row-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .res-ico {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .res-row.is-hl .res-ico {
+            background: color-mix(in srgb, var(--sec, var(--accent)) 12%, var(--surface));
+            border-color: color-mix(in srgb, var(--sec, var(--accent)) 32%, var(--border));
+        }
+
+        .res-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .res-title-line {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .res-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.35;
+        }
+
+        .res-desc {
+            font-size: 0.79rem;
+            color: var(--ink-2);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .res-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .mini-prog {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--emerald);
+            background: var(--emerald-soft);
+            padding: 2px 7px;
+            border-radius: 99px;
+            white-space: nowrap;
+        }
+
+        .tag-chip {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--ink-2);
+            background: var(--sidebar-bg);
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .badge-new {
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: #fff;
+            background: var(--sec, var(--accent));
+            padding: 1px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .star-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--ink-3);
+            font-size: 0.92rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .star-btn:hover {
+            color: var(--brass);
+            background: var(--brass-soft);
+            border-color: color-mix(in srgb, var(--brass) 30%, transparent);
+        }
+
+        .star-btn.starred {
+            color: var(--brass);
+        }
+
+        .row-arrow {
+            color: var(--ink-3);
+            font-size: 0.85rem;
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+
+        .res-row:hover .row-arrow {
+            color: var(--sec, var(--accent));
+            transform: translateX(2px);
+        }
+
+        /* ============ 卡片网格视图（切换模式） ============ */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        .res-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-xs);
+            position: relative;
+            transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .res-card:hover {
+            border-color: color-mix(in srgb, var(--sec, var(--accent)) 55%, var(--border));
+            transform: translateY(-2px);
             box-shadow: var(--shadow-sm);
-            color: var(--text-main);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease;
         }
 
-        .theme-toggle {
-            top: max(16px, env(safe-area-inset-top));
-            right: max(16px, env(safe-area-inset-right));
+        .res-card.is-hl {
+            border-color: color-mix(in srgb, var(--sec, var(--accent)) 35%, var(--border));
+            background: linear-gradient(180deg, color-mix(in srgb, var(--sec, var(--accent)) 4%, var(--surface)), var(--surface) 45%);
         }
 
-        .theme-toggle:hover,
-        .to-top:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-
-        .theme-toggle svg { width: 19px; height: 19px; }
-        .theme-toggle .ico-sun { display: none; }
-        [data-theme="dark"] .theme-toggle .ico-sun { display: block; }
-        [data-theme="dark"] .theme-toggle .ico-moon { display: none; }
-
-        .to-top {
-            right: max(16px, env(safe-area-inset-right));
-            bottom: max(20px, env(safe-area-inset-bottom));
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(8px);
+        .res-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
         }
 
-        .to-top.show {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0);
+        .res-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
-        .to-top svg { width: 18px; height: 18px; }
-
-        .theme-toggle:focus-visible,
-        .to-top:focus-visible,
-        .tab-btn:focus-visible,
-        .result-reset:focus-visible,
-        .search-clear:focus-visible {
-            outline: 2px solid var(--primary);
-            outline-offset: 2px;
+        .res-card .res-title {
+            font-size: 0.96rem;
+            margin-bottom: 6px;
         }
 
-        /* ============ 动画 ============ */
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-26px); }
-            to { opacity: 1; transform: translateY(0); }
+        .res-card .res-desc {
+            white-space: normal;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.55;
+            margin-bottom: 14px;
         }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(26px); }
-            to { opacity: 1; transform: translateY(0); }
+        .res-card-foot {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
         }
 
-        /* 滚动入场 */
-        .reveal {
-            opacity: 0;
-            transform: translateY(26px);
-            transition: opacity 0.55s ease, transform 0.55s ease;
+        /* ============ 11 卷纪年折叠紧凑标签区 ============ */
+        .chronicles-box {
+            margin-top: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xs);
         }
 
-        .reveal.in { opacity: 1; transform: translateY(0); }
+        .chronicles-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 13px 16px;
+            border: none;
+            background: transparent;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .chronicles-toggle:hover {
+            background: var(--surface-hover);
+        }
+
+        .chronicles-meta {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .chronicles-title-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .chronicles-count {
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            font-weight: 600;
+            color: var(--brass);
+            background: var(--brass-soft);
+            padding: 1px 8px;
+            border-radius: 99px;
+        }
+
+        .chronicles-preview {
+            font-size: 0.76rem;
+            color: var(--ink-3);
+            margin-top: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chronicles-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--brass);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .chronicles-chevron {
+            width: 15px;
+            height: 15px;
+            transition: transform 0.2s ease;
+        }
+
+        .chronicles-box.is-open .chronicles-chevron {
+            transform: rotate(180deg);
+        }
+
+        .chronicles-body {
+            padding: 0 14px 14px;
+            border-top: 1px solid var(--border);
+            background: var(--surface-soft);
+        }
+
+        .chip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 8px;
+            padding-top: 12px;
+        }
+
+        .chip-card {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 11px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            text-decoration: none;
+            color: inherit;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .chip-card:hover {
+            border-color: var(--brass);
+            transform: translateY(-1px);
+        }
+
+        .chip-ico {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: var(--brass-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+        }
+
+        .chip-main {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .chip-title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+
+        .chip-desc {
+            font-size: 0.72rem;
+            color: var(--ink-3);
+            line-height: 1.38;
+            margin-top: 2px;
+        }
+
+        /* ============ 空状态 ============ */
+        .empty-box {
+            text-align: center;
+            padding: 56px 20px;
+            background: var(--surface);
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-lg);
+            color: var(--ink-2);
+        }
+
+        .empty-box .emo { font-size: 2rem; margin-bottom: 10px; }
+        .empty-box h3 { font-size: 1rem; color: var(--ink); margin-bottom: 6px; }
+        .empty-box p { font-size: 0.84rem; color: var(--ink-3); margin-bottom: 16px; }
+
+        .btn-primary {
+            border: 1px solid var(--border-strong);
+            background: var(--surface-soft);
+            color: var(--ink);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 7px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        /* ============ ⌘K 命令面板弹窗 ============ */
+        .cmd-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            background: rgba(15, 23, 42, 0.48);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: min(12vh, 96px) 16px 24px;
+        }
+
+        .cmd-dialog {
+            width: 100%;
+            max-width: 620px;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-modal);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 76vh;
+        }
+
+        .cmd-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cmd-input-wrap svg {
+            width: 18px;
+            height: 18px;
+            color: var(--ink-3);
+            flex-shrink: 0;
+        }
+
+        .cmd-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--ink);
+            font-size: 0.96rem;
+            outline: none;
+        }
+
+        .cmd-input::placeholder { color: var(--ink-3); }
+
+        .cmd-scopes {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-soft);
+            overflow-x: auto;
+        }
+
+        .cmd-scope-btn {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--ink-2);
+            font-size: 0.74rem;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 99px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .cmd-scope-btn.active {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .cmd-results {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .cmd-group-label {
+            font-size: 0.69rem;
+            font-weight: 600;
+            color: var(--ink-3);
+            padding: 8px 10px 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .cmd-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .cmd-item.selected,
+        .cmd-item:hover {
+            background: var(--accent-soft);
+        }
+
+        .cmd-item-ico {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .cmd-item-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cmd-item-title {
+            font-size: 0.87rem;
+            font-weight: 600;
+            color: var(--ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cmd-item-desc {
+            font-size: 0.74rem;
+            color: var(--ink-3);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cmd-empty {
+            text-align: center;
+            padding: 36px 16px;
+            font-size: 0.86rem;
+            color: var(--ink-3);
+        }
+
+        .cmd-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 14px;
+            border-top: 1px solid var(--border);
+            background: var(--surface-soft);
+            font-size: 0.71rem;
+            color: var(--ink-3);
+        }
+
+        .cmd-hints {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
         /* ============ 响应式 ============ */
-        @media (max-width: 768px) {
-            body { padding: 0 14px 30px; }
+        @media (max-width: 960px) {
+            .mobile-header { display: flex; }
 
-            header { padding-top: 48px; }
-
-            .toolbar { top: 8px; padding: 10px; }
-
-            .tab-bar {
-                justify-content: flex-start;
-                overflow-x: auto;
-                flex-wrap: nowrap;
-                padding-bottom: 4px;
-                margin: 0 -4px;
-                padding-left: 4px;
-                padding-right: 4px;
-                scrollbar-width: none;
-                -webkit-overflow-scrolling: touch;
-                mask-image: linear-gradient(to right, #000 92%, transparent);
-                -webkit-mask-image: linear-gradient(to right, #000 92%, transparent);
+            .sidebar {
+                transform: translateX(-100%);
+                box-shadow: var(--shadow-modal);
             }
 
-            .tab-bar::-webkit-scrollbar { display: none; }
-            .tab-btn { flex-shrink: 0; }
+            .sidebar.open { transform: translateX(0); }
 
-            .grid { grid-template-columns: 1fr; }
-
-            .card--featured {
-                flex-direction: column;
-                text-align: center;
-                padding: 24px;
+            .main-pane {
+                margin-left: 0;
+                padding: 18px 16px 52px;
             }
 
-            .card--featured .card-foot { justify-content: center; gap: 14px; }
-            .section-line { display: none; }
+            .bento-grid { grid-template-columns: 1fr; }
         }
 
-        /* ============ 减少动态偏好 ============ */
+        @media (max-width: 640px) {
+            .ws-header { align-items: flex-start; }
+            .res-row { padding: 11px 12px; }
+            .res-desc { display: none; }
+            .tag-chip { display: none; }
+            .progress-row { grid-template-columns: minmax(0, 1fr) 70px 52px; }
+            .chronicles-preview { display: none; }
+            .chip-grid { grid-template-columns: 1fr; }
+            .cmd-hints { display: none; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-
-            .reveal { opacity: 1; transform: none; }
+            *, *::before, *::after { transition-duration: 0.01ms !important; }
         }
     </style>
 </head>
 
 <body>
+    <!-- 移动端顶栏 -->
+    <header class="mobile-header">
+        <button type="button" class="icon-btn" id="menuToggle" aria-label="打开导航菜单">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+        <div class="mobile-brand">Academic Hub · 工作台</div>
+        <button type="button" class="icon-btn" id="mobileCmdBtn" aria-label="搜索资源">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </button>
+        <button type="button" class="icon-btn" id="mobileThemeBtn" aria-label="切换深浅色">
+            <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+    </header>
 
-    <!-- 主题切换 -->
-    <button class="theme-toggle" id="themeToggle" aria-label="切换深浅色模式" title="切换深浅色模式">
-        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-    </button>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-    <div class="container">
-        <header>
-            <p class="kicker">EXAM REVIEW · KNOWLEDGE BASE</p>
-            <h1>Academic Hub</h1>
-            <p class="subtitle">考试复习资源 · 知识库索引</p>
-            <div class="stats">
-                <span><b id="statTotal">–</b> 份资源</span>
-                <span class="dot">·</span>
-                <span><b id="statCats">–</b> 大分类</span>
-                <span class="dot">·</span>
-                <span>持续更新</span>
+    <div class="app-shell">
+        <!-- 左侧常驻工作台侧栏 -->
+        <aside class="sidebar" id="sidebar" aria-label="知识库导航">
+            <div class="sidebar-top">
+                <a href="index.html" class="brand" id="brandHome">
+                    <span class="brand-mark">研</span>
+                    <div>
+                        <div class="brand-title">Academic Hub</div>
+                        <div class="brand-sub">社科 · 宏观金融工作台</div>
+                    </div>
+                </a>
+                <button type="button" class="cmd-trigger" id="openCmdBtn" aria-label="打开命令搜索面板">
+                    <span class="cmd-trigger-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <span>搜索资源或关键词…</span>
+                    </span>
+                    <kbd class="kbd">⌘K</kbd>
+                </button>
             </div>
-        </header>
 
-        <div class="sticky-sentinel" aria-hidden="true"></div>
+            <nav class="sidebar-nav" id="sidebarNav"></nav>
 
-        <!-- 吸顶工具栏：搜索 + 分类筛选 -->
-        <div class="toolbar" id="toolbar">
-            <div class="search-box">
-                <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <label for="searchInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">搜索资源</label>
-                <input type="text" id="searchInput" class="search-input" placeholder="搜索资源名称、关键词或标签…"
-                    autocomplete="off">
-                <button class="search-clear" id="searchClear" aria-label="清除搜索">✕</button>
-                <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-row">
+                    <button type="button" class="theme-btn" id="themeToggle" aria-label="切换深浅色模式">
+                        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <span id="themeLabel">深浅色</span>
+                    </button>
+                    <a class="friend-link" href="https://zhengzhixue-tongshi.vercel.app/" target="_blank" rel="noopener">政治学通识 ↗</a>
+                </div>
+                <div class="visit-stat" id="busuanzi_container">
+                    访问 <span id="busuanzi_value_site_pv">–</span> · 访客 <span id="busuanzi_value_site_uv">–</span>
+                </div>
             </div>
-            <div class="tab-bar" id="tabBar" role="tablist" aria-label="资源分类筛选">
-                <button class="tab-btn active" data-tab="all" role="tab" aria-selected="true">全部 <span
-                        class="tab-count"></span></button>
-                <button class="tab-btn" data-tab="podcast" role="tab" aria-selected="false">🎙️ 播客 <span
-                        class="tab-count"></span></button>
-                <button class="tab-btn" data-tab="games" role="tab" aria-selected="false">🎮 通关页游 <span
-                        class="tab-count"></span></button>
-                <button class="tab-btn" data-tab="quickreview" role="tab" aria-selected="false">🚀 速记工具 <span
-                        class="tab-count"></span></button>
-                <button class="tab-btn" data-tab="guokao" role="tab" aria-selected="false">🎯 国考冲刺 <span
-                        class="tab-count"></span></button>
-                <button class="tab-btn" data-tab="ir" role="tab" aria-selected="false">📊 政治学·国关 <span
-                        class="tab-count"></span></button>
-                <button class="tab-btn" data-tab="ipe" role="tab" aria-selected="false">💱 IPE <span
-                        class="tab-count"></span></button>
-                <button class="tab-btn" data-tab="philosophy" role="tab" aria-selected="false">🧠 哲学通识 <span
-                        class="tab-count"></span></button>
-            </div>
-        </div>
+        </aside>
 
-        <!-- 搜索结果提示 -->
-        <div class="result-info" id="resultInfo" hidden>
-            <span>找到 <b id="resultCount">0</b> 个匹配「<span id="resultTerm"></span>」的资源</span>
-            <button class="result-reset" id="resultReset">清除搜索</button>
-        </div>
-
-        <!-- 播客频道（精选） -->
-        <div class="category-section reveal" data-tab="podcast" style="--sec:#8b5cf6">
-            <div class="section-head">
-                <span class="sec-emoji" aria-hidden="true">🎙️</span>
-                <h2 class="category-title">播客频道</h2>
-                <span class="section-count"></span>
-                <span class="section-line" aria-hidden="true"></span>
-            </div>
-            <div class="grid">
-                <a href="podcast.html" class="card resource card--featured">
-                    <div class="card-icon" aria-hidden="true">🎙️</div>
-                    <div class="card-body">
-                        <div class="card-title">播客频道 · 复习带背<span class="badge">精选</span></div>
-                        <div class="card-desc">政治学音频、国政经专题与 IPE 必背人物分频道整理，支持后台播放。通勤、走路、做家务时听一段，碎片时间也能稳定推进复习。</div>
-                        <div class="card-foot">
-                            <span class="card-tag">Audio · 多频道</span>
-                            <span class="card-go">进入频道 →</span>
+        <!-- 右侧主工作区 -->
+        <main class="main-pane">
+            <div class="workspace-inner">
+                <div class="ws-header">
+                    <div>
+                        <div class="ws-kicker" id="wsKicker">WORKSPACE · SOCIAL SCIENCE &amp; MACRO FINANCE</div>
+                        <h1 class="ws-title" id="wsTitle">总览 · 社科与金融工作台</h1>
+                        <p class="ws-desc" id="wsDesc">共 50 份资源 · 6 大领域 · 题库进度自动同步本机记录</p>
+                    </div>
+                    <div class="ws-controls">
+                        <div class="filter-pills" id="formatPills" role="group" aria-label="按形态筛选">
+                            <button type="button" class="pill-btn active" data-fmt="all">全部</button>
+                            <button type="button" class="pill-btn" data-fmt="bank">题库/笔记</button>
+                            <button type="button" class="pill-btn" data-fmt="dashboard">看板</button>
+                            <button type="button" class="pill-btn" data-fmt="interactive">交互/页游</button>
+                            <button type="button" class="pill-btn" data-fmt="print">打印版</button>
+                        </div>
+                        <div class="view-toggle" role="group" aria-label="切换列表或卡片视图">
+                            <button type="button" class="view-btn active" id="viewListBtn" title="紧凑目录视图" aria-label="紧凑目录视图">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                                    <circle cx="4" cy="6" r="1"></circle>
+                                    <circle cx="4" cy="12" r="1"></circle>
+                                    <circle cx="4" cy="18" r="1"></circle>
+                                </svg>
+                            </button>
+                            <button type="button" class="view-btn" id="viewCardBtn" title="卡片网格视图" aria-label="卡片网格视图">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                                </svg>
+                            </button>
                         </div>
                     </div>
-                </a>
-            </div>
-        </div>
+                </div>
 
-        <!-- 通关页游 -->
-        <div class="category-section reveal" data-tab="games" style="--sec:#b68235">
-            <div class="section-head">
-                <span class="sec-emoji" aria-hidden="true">🎮</span>
-                <h2 class="category-title">通关页游</h2>
-                <span class="section-count"></span>
-                <span class="section-line" aria-hidden="true"></span>
-            </div>
-            <div class="grid">
-                <a href="games/" class="card resource card--featured">
-                    <div class="card-icon" aria-hidden="true">🕹️</div>
-                    <div class="card-body">
-                        <div class="card-title">研学游戏馆 · 总入口<span class="badge">Arcade</span></div>
-                        <div class="card-desc">把复习题做成能玩的东西：每局七卷通关、真题闭环、数字锚点记忆，同一间档案室持续上新专题。这里汇集全部已上架页游。</div>
-                        <div class="card-foot">
-                            <span class="card-tag">Arcade · 总目录</span>
-                            <span class="card-go">进入游戏馆 →</span>
-                        </div>
-                    </div>
-                </a>
-                <a href="games/statecraft/" class="card resource hl" style="--hl:#c23a24">
-                    <div class="card-icon" aria-hidden="true">🏯</div>
-                    <div class="card-title">庙算 · 执政模拟<span class="badge" style="background:#c23a24;color:#fff;">旗舰 · 新上架</span></div>
-                    <div class="card-desc">扮演虚构国家「华胥」的首席执政官，在一轮美元潮汐里执政十二个季度：三元悖论、外储与冲销、货币错配、IMF 药方、舆论管控都是规则。拍板前召对内阁，答对全站题库里的一道真题，才能看见后果。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Strategy Sim</span>
-                        <span class="card-go">就任 →</span>
-                    </div>
-                </a>
-                <a href="games/harvest/" class="card resource hl" style="--hl:#c23a24">
-                    <div class="card-icon" aria-hidden="true">🦅</div>
-                    <div class="card-title">猎潮 · 华尔街收割模拟<span class="badge" style="background:#c23a24;color:#fff;">旗舰 · 新上架</span></div>
-                    <div class="card-desc">《庙算》的另一面：你坐在交易台这一侧，用做空、主权 CDS、波动率与抄底仓位穿越六场真实危机——1982 拉美债务、1990 日本泡沫、1997 亚洲风暴、1998 俄罗斯与长期资本、2008 次贷、2012 欧债。太早会被持仓成本磨死，跑晚了会被政策反杀。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Trading Sim</span>
-                        <span class="card-go">开盘 →</span>
-                    </div>
-                </a>
-                <a href="games/cloze-combo/" class="card resource hl" style="--hl:#3b6bff">
-                    <div class="card-icon" aria-hidden="true">🎯</div>
-                    <div class="card-title">填空连击 · 模拟卷全考点挖空<span class="badge" style="background:#3b6bff;color:#fff;">新上架</span></div>
-                    <div class="card-desc">翟东升《货币与金融的国际政治经济学》10 套模拟卷的 137 道题面全部做成挖空：名词挖定义关键词，简答与论述挖考场标准作答的采分点，每道题标明考过哪几卷。按顺序点词卡，答错不扣分，一次全对才算掌握；默认研学风格，可切换成街机连击。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Arcade Drill</span>
-                        <span class="card-go">开一局 →</span>
-                    </div>
-                </a>
-                <a href="games/fx-reserves/" class="card resource hl" style="--hl:#b68235">
-                    <div class="card-icon" aria-hidden="true">🏛️</div>
-                    <div class="card-title">外储纪年 · 互动研学页游<span class="badge" style="background:#b68235;color:#fff;">原画联调</span></div>
-                    <div class="card-desc">翟东升外储专题互动游戏：六层图谱、七卷通关、沉浸剧情与原画立绘联动。通关「含义 → 成因 → 代价 → 分摊」因果链。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Interactive Game</span>
-                        <span class="card-go">推门进去 →</span>
-                    </div>
-                </a>
-                <a href="games/fx-rate/" class="card resource hl" style="--hl:#b68235">
-                    <div class="card-icon" aria-hidden="true">💱</div>
-                    <div class="card-title">汇改纪年 · 人民币汇率页游</div>
-                    <div class="card-desc">同一间档案室的下一叠：估值水平、七阶段汇改、老龄化升值、操纵指控与贸易套利。九道真题做成七卷通关。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Interactive Game</span>
-                        <span class="card-go">推门进去 →</span>
-                    </div>
-                </a>
-                <a href="games/rmb-intl/" class="card resource hl" style="--hl:#b68235">
-                    <div class="card-icon" aria-hidden="true">🚢</div>
-                    <div class="card-title">出海纪年 · 人民币国际化页游</div>
-                    <div class="card-desc">破局之路：六步功能补齐链、日元坍塌的反面教材、商品锚与定价权杠杆。四道真题做成七卷通关。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Interactive Game</span>
-                        <span class="card-go">推门进去 →</span>
-                    </div>
-                </a>
-                <a href="games/gold-std/" class="card resource hl" style="--hl:#b68235">
-                    <div class="card-icon" aria-hidden="true">⚖️</div>
-                    <div class="card-title">金锚纪年 · 金本位页游</div>
-                    <div class="card-desc">全书历史逻辑的起点：三形态、休谟五步闭环、三重欺骗、商品锚换成信用锚。五道真题做成七卷通关。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Interactive Game</span>
-                        <span class="card-go">推门进去 →</span>
-                    </div>
-                </a>
-                <a href="games/bretton/" class="card resource hl" style="--hl:#b68235">
-                    <div class="card-icon" aria-hidden="true">🌊</div>
-                    <div class="card-title">潮汐纪年 · 布森与牙买加页游</div>
-                    <div class="card-desc">体系演变枢纽：双挂钩、主动违约、石油美元真锚、放水吹泡收水收割。五道真题做成七卷通关。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Interactive Game</span>
-                        <span class="card-go">推门进去 →</span>
-                    </div>
-                </a>
-                <a href="games/center-periphery/" class="card resource hl" style="--hl:#b68235">
-                    <div class="card-icon" aria-hidden="true">🪐</div>
-                    <div class="card-title">圈层纪年 · 中心-外围页游<span class="badge" style="background:#b68235;color:#fff;">新上架</span></div>
-                    <div class="card-desc">分类看出口何物、等级看四种生存：套叠的中心-外围等级结构与中国破局。五道真题做成七卷通关。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Interactive Game</span>
-                        <span class="card-go">推门进去 →</span>
-                    </div>
-                </a>
-                <a href="games/monetary-tools/" class="card resource hl" style="--hl:#b68235">
-                    <div class="card-icon" aria-hidden="true">🚰</div>
-                    <div class="card-title">水阀纪年 · 货币政策工具页游</div>
-                    <div class="card-desc">工具选择＝成本承担者选择：三大对冲池、时间数字锚点与央行独立性的政治批判。十道真题做成七卷通关。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Interactive Game</span>
-                        <span class="card-go">推门进去 →</span>
-                    </div>
-                </a>
-                <a href="games/crisis-history/" class="card resource hl" style="--hl:#b68235">
-                    <div class="card-icon" aria-hidden="true">📉</div>
-                    <div class="card-title">危机纪年 · 全球金融危机史页游</div>
-                    <div class="card-desc">危机不是意外，而是美元周期下的周期性清算：三灾类型、传染之链、干柴火柴与统币分财，五经济体对策迥异。七道真题做成七卷通关。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Interactive Game</span>
-                        <span class="card-go">推门进去 →</span>
-                    </div>
-                </a>
-                <a href="games/us-hegemony/" class="card resource hl" style="--hl:#b68235">
-                    <div class="card-icon" aria-hidden="true">👑</div>
-                    <div class="card-title">特权纪年 · 美元霸权与美国政策页游</div>
-                    <div class="card-desc">霸权是本质，锚、尺、工具各司其职：嚣张特权、债务上限伪问题、危机反而强化霸权、以贸解财。四十七道考题做成七卷通关。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Interactive Game</span>
-                        <span class="card-go">推门进去 →</span>
-                    </div>
-                </a>
-                <a href="games/deglobalization/" class="card resource hl" style="--hl:#b68235">
-                    <div class="card-icon" aria-hidden="true">🌊</div>
-                    <div class="card-title">退潮纪年 · 新自由主义与全球化变迁页游</div>
-                    <div class="card-desc">四十年涨落史：新自由主义四化、新华盛顿共识、脱钩去风险、东亚网络换壳未换芯，直到拉美镜鉴。七道真题做成七卷通关。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Interactive Game</span>
-                        <span class="card-go">推门进去 →</span>
-                    </div>
-                </a>
-                <a href="games/cycles/" class="card resource hl" style="--hl:#b68235">
-                    <div class="card-icon" aria-hidden="true">📈</div>
-                    <div class="card-title">长波纪年 · 经济周期与理论模型页游<span class="badge" style="background:#b68235;color:#fff;">新上架</span></div>
-                    <div class="card-desc">全课程最短也最「四不像」的一章：汇率三件套、微笑曲线与雁行、康波长波、低通胀三阶段、债务四派光谱——靠分类不靠串联。四道真题做成七卷通关。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Interactive Game</span>
-                        <span class="card-go">推门进去 →</span>
-                    </div>
-                </a>
-            </div>
-        </div>
+                <!-- 总览顶部 Bento 指挥舱 -->
+                <section class="bento-wrap" id="bentoWrap"></section>
 
-        <!-- 速记工具 -->
-        <div class="category-section reveal" data-tab="quickreview" style="--sec:#6366f1">
-            <div class="section-head">
-                <span class="sec-emoji" aria-hidden="true">🚀</span>
-                <h2 class="category-title">速记工具</h2>
-                <span class="section-count"></span>
-                <span class="section-line" aria-hidden="true"></span>
-            </div>
-            <div class="grid">
-                <a href="review_ppt.html" class="card resource hl" style="--hl:#6366f1">
-                    <div class="card-icon" aria-hidden="true">⚡</div>
-                    <div class="card-title">六门课程核心考点 (H5 PPT)</div>
-                    <div class="card-desc">全屏卡片式背诵，重点图解 + 逐条动效，适合手机端突击记忆。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">H5 APP</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="quiz.html" class="card resource hl" style="--hl:#a855f7">
-                    <div class="card-icon" aria-hidden="true">🎴</div>
-                    <div class="card-title">考点背诵助手</div>
-                    <div class="card-desc">随机抽题、自评会/不会、错题库、正确率统计。手机端优先，适合碎片时间刷题。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">H5 APP</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="mindmap.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">🧠</div>
-                    <div class="card-title">核心复习脑图 (v3.0)</div>
-                    <div class="card-desc">高亮关键词记忆，支持自测挑战模式与径向布局切换，强化逻辑关联。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Interactive</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/六门课程核心复习题汇总.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">📄</div>
-                    <div class="card-title">六门课程核心复习题汇总 (原文)</div>
-                    <div class="card-desc">原始打印版文档，适合纸质阅读。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-            </div>
-        </div>
+                <!-- 主体内容区 -->
+                <div id="workspaceContent"></div>
 
-        <!-- 国考政治冲刺 -->
-        <div class="category-section reveal" data-tab="guokao" style="--sec:#d97706">
-            <div class="section-head">
-                <span class="sec-emoji" aria-hidden="true">🎯</span>
-                <h2 class="category-title">国考政治冲刺</h2>
-                <span class="section-count"></span>
-                <span class="section-line" aria-hidden="true"></span>
+                <noscript>
+                    <div class="empty-box">
+                        <h3>请启用 JavaScript 以加载完整工作台</h3>
+                        <p>你也可以直接访问 <a href="国关复习/index.html">国关复习资料总目录</a>、<a href="games/">研学游戏馆</a> 或 <a href="finra-margin/index.html">FINRA 美股融资杠杆看板</a>。</p>
+                    </div>
+                </noscript>
             </div>
-            <div class="grid">
-                <a href="quiz-analysis.html" class="card resource hl" style="--hl:#c8973a">
-                    <div class="card-icon" aria-hidden="true">📊</div>
-                    <div class="card-title">题目深度分析面板</div>
-                    <div class="card-desc">138题高频词、答题套路、词族速查、题目关联图谱，七大维度全景分析。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Analysis</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="名词解释.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">📝</div>
-                    <div class="card-title">名词解释 · 可打印版</div>
-                    <div class="card-desc">30个核心概念按政治学/科社/国关分类，含答案、举例、记忆要点，支持打印。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Print</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <!-- 政治学与国际关系 -->
-        <div class="category-section reveal" data-tab="ir" style="--sec:#3b82f6">
-            <div class="section-head">
-                <span class="sec-emoji" aria-hidden="true">📊</span>
-                <h2 class="category-title">政治学与国际关系</h2>
-                <span class="section-count"></span>
-                <span class="section-line" aria-hidden="true"></span>
-            </div>
-            <div class="grid">
-                <a href="国关复习/index.html" class="card resource hl" style="--hl:#6366f1">
-                    <div class="card-icon" aria-hidden="true">🗂️</div>
-                    <div class="card-title">国关复习资料总目录</div>
-                    <div class="card-desc">21 份复习资料按主题归类的一站式索引，支持标题搜索，快速定位到任意专题文档。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">目录索引</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/Political Science Exam Topics Card View with Fixed Grid Layout (2004-2022).html"
-                    class="card resource">
-                    <div class="card-icon" aria-hidden="true">📊</div>
-                    <div class="card-title">政治学题库 - 固定网格视图 (2004-2022)</div>
-                    <div class="card-desc">按年份与分值排列的考题全览。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/Political Science Exam Topics Card View with Question Types (2004-2022).html"
-                    class="card resource">
-                    <div class="card-icon" aria-hidden="true">📂</div>
-                    <div class="card-title">政治学题库 - 题型分类视图 (2004-2022)</div>
-                    <div class="card-desc">按简答、论述等题型分类的复习资料。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/国际关系史.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">📜</div>
-                    <div class="card-title">国际关系史</div>
-                    <div class="card-desc">重点历史事件与理论节点梳理。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/《国际关系的制度分析方法》_复习题答案.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">🏛️</div>
-                    <div class="card-title">国际关系的制度分析方法 (答案)</div>
-                    <div class="card-desc">全面涵盖制度分析核心知识点与习题解答。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/《国际关系的制度分析方法》复习指南_gemini.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">✨</div>
-                    <div class="card-title">国际关系的制度分析方法 (Gemini 指南)</div>
-                    <div class="card-desc">AI 辅助生成的重点精要与知识点提炼。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/论述题答案汇总.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">📝</div>
-                    <div class="card-title">论述题答案汇总</div>
-                    <div class="card-desc">10 道核心论述题完整答案集中汇总，附答题模板速查，便于考前集中背诵。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/简答题答案汇总.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">✏️</div>
-                    <div class="card-title">简答题答案汇总</div>
-                    <div class="card-desc">核心简答题答案集中汇总，短平快过一遍高频考点。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/论文写作讲座纪要-嵇先白老师.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">🖋️</div>
-                    <div class="card-title">《论文写作》讲座纪要（嵇先白老师）</div>
-                    <div class="card-desc">论文选题、结构与写作规范的专题讲座整理，学术写作入门参考。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">讲座纪要</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <!-- 国际政治经济学 (IPE) -->
-        <div class="category-section reveal" data-tab="ipe" style="--sec:#10b981">
-            <div class="section-head">
-                <span class="sec-emoji" aria-hidden="true">💱</span>
-                <h2 class="category-title">国际政治经济学 (IPE)</h2>
-                <span class="section-count"></span>
-                <span class="section-line" aria-hidden="true"></span>
-            </div>
-            <div class="grid">
-                <a href="%E5%9B%BD%E5%85%B3%E5%A4%8D%E4%B9%A0/%E3%80%8A%E5%9B%BD%E9%99%85%E4%B8%8E%E6%AF%94%E8%BE%83%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E7%A0%94%E7%A9%B6%E3%80%8B%E6%A8%A1%E6%8B%9F%E5%8D%B7%E7%AD%94%E6%A1%88.html"
-                    class="card resource hl" style="--hl:#6366f1">
-                    <div class="card-icon" aria-hidden="true">🆕</div>
-                    <div class="card-title">《国际与比较政治经济学研究》15套模拟卷答案</div>
-                    <div class="card-desc">15套模拟题全题去重整理：60名词 + 39简答 + 28论述，含按套卷索引与高频考点热度图。参考人大教材（田野/宋新宁/樊勇明）+ 吉尔平/基欧汉/斯特兰奇等英文原典。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">考试可背版</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="%E5%9B%BD%E5%85%B3%E5%A4%8D%E4%B9%A0/%E7%BF%9F%E4%B8%9C%E5%8D%87%E3%80%8A%E8%B4%A7%E5%B8%81%E4%B8%8E%E9%87%91%E8%9E%8D%E7%9A%84%E5%9B%BD%E9%99%85%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E3%80%8B%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html"
-                    class="card resource hl" style="--hl:#a855f7">
-                    <div class="card-icon" aria-hidden="true">💱</div>
-                    <div class="card-title">翟东升《货币与金融的国际政治经济学》</div>
-                    <div class="card-desc">14 个专题复习笔记：金本位、布雷顿森林、美元霸权、中心-外围、人民币国际化、外汇储备等。含必背/重难点/补充三级标签与目录跳转。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">考试可背版</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="%E5%9B%BD%E5%85%B3%E5%A4%8D%E4%B9%A0/exam-comparison.html" class="card resource hl"
-                    style="--hl:#f59e0b">
-                    <div class="card-icon" aria-hidden="true">📊</div>
-                    <div class="card-title">两科 IPE 考试难度对比</div>
-                    <div class="card-desc">基于两科模拟卷应试分析报告，从题型分值、命题风格、备考效率等维度横向对比，给出选课与备考时间分配建议。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">选课/备考指南</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/mfipe-mindmap.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">🧠</div>
-                    <div class="card-title">货币金融 IPE 模拟题全脑图</div>
-                    <div class="card-desc">《货币与金融的国际政治经济学》模拟题考点脑图化呈现，带答案，适合考前一图串联全部知识点。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">脑图</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/exam-analysis-icpe.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">📈</div>
-                    <div class="card-title">《国际与比较政治经济学研究》应试分析</div>
-                    <div class="card-desc">基于模拟卷的应试分析报告：题型分值结构、高频考点与命题风格拆解。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">应试分析</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/exam-analysis-mfipe.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">📉</div>
-                    <div class="card-title">《货币与金融的国际政治经济学》应试分析</div>
-                    <div class="card-desc">货币金融 IPE 应试分析报告：题型分值结构、高频考点与命题风格拆解。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">应试分析</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="us-debt/%E7%BE%8E%E5%80%BA%E5%AE%9E%E6%97%B6%E7%9B%91%E6%8E%A7%E7%9C%8B%E6%9D%BF.html"
-                    class="card resource hl" style="--hl:#ef4444">
-                    <div class="card-icon" aria-hidden="true">💸</div>
-                    <div class="card-title">美债实时监控看板</div>
-                    <div class="card-desc">美国国债总额、利息燃烧速度与趣味对比的实时滚动看板，可作为 IPE 货币与霸权章节的直观素材。中英双语切换。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Live Dashboard</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="crisis-watch/%E5%8D%B1%E6%9C%BA%E7%9B%91%E6%B5%8B%E4%BD%9C%E6%88%98%E5%8F%B0.html"
-                    class="card resource hl" style="--hl:#f97316">
-                    <div class="card-icon" aria-hidden="true">🚨</div>
-                    <div class="card-title">危机监测作战台</div>
-                    <div class="card-desc">四类危机指纹（信贷 / 利率 / 服务停摆 / 滞胀）的逐日显影，叠加 SPY 回撤地震仪与"幸存者排序"剧本。GitHub Actions 每日收盘后自动诊断。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Live Dashboard</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="finra-margin/index.html"
-                    class="card resource hl" style="--hl:#8b5cf6">
-                    <div class="card-icon" aria-hidden="true">📈</div>
-                    <div class="card-title">FINRA 保证金统计仪表盘</div>
-                    <div class="card-desc">基于 FINRA 官方保证金统计数据，可视化美股投资者融资债务、净信用余额与 S&P 500 的历史杠杆共振。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">Live Dashboard</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/《产业发展的政治经济学》复习题.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">🏭</div>
-                    <div class="card-title">产业发展的政治经济学</div>
-                    <div class="card-desc">产业政策、国家竞争优势及相关考点。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/《全球周期分析》复习资料.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">🔄</div>
-                    <div class="card-title">全球周期分析</div>
-                    <div class="card-desc">长波理论、经济周期与全球格局演变。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/《国际与经济学文献导读》复习指南.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">📖</div>
-                    <div class="card-title">国际与经济学文献导读</div>
-                    <div class="card-desc">经典文献脉络梳理与核心思想总结。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/《能源与环境政治经济学研究》复习指南.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">🌱</div>
-                    <div class="card-title">能源与环境政治经济学</div>
-                    <div class="card-desc">双碳目标、能源安全与环境政治前沿。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <!-- 哲学与通识 -->
-        <div class="category-section reveal" data-tab="philosophy" style="--sec:#e11d48">
-            <div class="section-head">
-                <span class="sec-emoji" aria-hidden="true">🧠</span>
-                <h2 class="category-title">哲学与通识</h2>
-                <span class="section-count"></span>
-                <span class="section-line" aria-hidden="true"></span>
-            </div>
-            <div class="grid">
-                <a href="国关复习/《自然辩证法》期末复习全攻略.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">🧠</div>
-                    <div class="card-title">自然辩证法 - 期末复习全攻略</div>
-                    <div class="card-desc">科学技术观、方法论与辩证思维要点。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-                <a href="国关复习/自然辩证法复习题答案.html" class="card resource">
-                    <div class="card-icon" aria-hidden="true">💡</div>
-                    <div class="card-title">自然辩证法 - 复习题答案库</div>
-                    <div class="card-desc">详尽的习题解答，助力快速掌握核心内容。</div>
-                    <div class="card-foot">
-                        <span class="card-tag">HTML</span>
-                        <span class="card-go">查看 →</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <!-- 空状态 -->
-        <div class="empty-state" id="emptyState">
-            <div class="emo" aria-hidden="true">🔍</div>
-            <h3>没有找到匹配的资源</h3>
-            <p>换个关键词试试，或者清除筛选条件浏览全部资源</p>
-            <button id="emptyReset">清除筛选条件</button>
-        </div>
-
-        <footer>
-            <div class="motto">STUDY SMARTER, NOT HARDER</div>
-            <div>
-                <span style="margin-right: 6px;">友情链接:</span>
-                <a href="https://zhengzhixue-tongshi.vercel.app/" target="_blank" rel="noopener">政治学通识 (by 黎川)</a>
-            </div>
-            <div>&copy; 2025 考试复习资源管理面板</div>
-            <!-- 不蒜子站点访问统计 -->
-            <div id="busuanzi_container">
-                本站总访问 <span id="busuanzi_value_site_pv"></span> 次 · 访客 <span id="busuanzi_value_site_uv"></span> 人
-            </div>
-        </footer>
+        </main>
     </div>
 
-    <!-- 回到顶部 -->
-    <button class="to-top" id="toTop" aria-label="回到顶部" title="回到顶部">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="19" x2="12" y2="5"></line>
-            <polyline points="5 12 12 5 19 12"></polyline>
-        </svg>
-    </button>
+    <!-- ⌘K 命令面板 -->
+    <div class="cmd-overlay" id="cmdOverlay" hidden role="dialog" aria-modal="true" aria-label="全局快速搜索">
+        <div class="cmd-dialog">
+            <div class="cmd-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="cmd-input" id="cmdInput" placeholder="搜索全部 50 份资源、纪年页游、知识点或标签…" autocomplete="off">
+                <kbd class="kbd">ESC</kbd>
+            </div>
+            <div class="cmd-scopes" id="cmdScopes">
+                <button type="button" class="cmd-scope-btn active" data-scope="all">全部</button>
+                <button type="button" class="cmd-scope-btn" data-scope="bank">题库/笔记</button>
+                <button type="button" class="cmd-scope-btn" data-scope="dashboard">宏观看板</button>
+                <button type="button" class="cmd-scope-btn" data-scope="interactive">交互/页游</button>
+                <button type="button" class="cmd-scope-btn" data-scope="print">打印版</button>
+            </div>
+            <div class="cmd-results" id="cmdResults"></div>
+            <div class="cmd-foot">
+                <span id="cmdCount">50 项结果</span>
+                <div class="cmd-hints">
+                    <span><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> 选择</span>
+                    <span><kbd class="kbd">↵</kbd> 打开</span>
+                    <span><kbd class="kbd">ESC</kbd> 关闭</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
-    <!-- 交互脚本 -->
     <script>
         (function () {
             'use strict';
 
-            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var searchInput = document.getElementById('searchInput');
-            var searchClear = document.getElementById('searchClear');
-            var sections = Array.prototype.slice.call(document.querySelectorAll('.category-section'));
-            var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
-            var resultInfo = document.getElementById('resultInfo');
-            var resultCount = document.getElementById('resultCount');
-            var resultTerm = document.getElementById('resultTerm');
-            var resultReset = document.getElementById('resultReset');
-            var emptyState = document.getElementById('emptyState');
-            var emptyReset = document.getElementById('emptyReset');
-            var toolbar = document.getElementById('toolbar');
-            var activeTab = 'all';
+            /* ============ 1. 领域空间定义 ============ */
+            var CATEGORIES = [
+                {
+                    id: 'tools',
+                    group: '工具与看板',
+                    emoji: '🚀',
+                    name: '播客与速记工具',
+                    shortName: '播客与速记',
+                    color: 'var(--accent)',
+                    desc: '音频带背、随机抽题、全屏速记、脑图与命题套路分析'
+                },
+                {
+                    id: 'dashboards',
+                    group: '工具与看板',
+                    emoji: '📈',
+                    name: '宏观与金融看板',
+                    shortName: '宏观与金融看板',
+                    color: 'var(--amber)',
+                    desc: '实时与定期跟踪的全球危机指纹、美股杠杆、美债与主权债务评估'
+                },
+                {
+                    id: 'games',
+                    group: '工具与看板',
+                    emoji: '🎮',
+                    name: '互动研学页游',
+                    shortName: '互动研学页游',
+                    color: 'var(--brass)',
+                    desc: '执政模拟、危机交易、真题挖空连击与 11 卷纪年专题通关'
+                },
+                {
+                    id: 'ipe',
+                    group: '学科知识库',
+                    emoji: '💱',
+                    name: '国际政治经济学 (IPE)',
+                    shortName: '国际政治经济学 (IPE)',
+                    color: 'var(--emerald)',
+                    desc: '货币金融 IPE、国际与比较政治经济学模拟卷、脑图图表及选修课程'
+                },
+                {
+                    id: 'ir',
+                    group: '学科知识库',
+                    emoji: '🏛️',
+                    name: '政治学与国际关系',
+                    shortName: '政治学与国际关系',
+                    color: 'var(--blue)',
+                    desc: '同等学力政治学统考历年真题、国关史时间线、制度分析与问答汇总'
+                },
+                {
+                    id: 'general',
+                    group: '学科知识库',
+                    emoji: '🧠',
+                    name: '思政 · 哲学与写作',
+                    shortName: '思政 · 哲学与写作',
+                    color: 'var(--crimson)',
+                    desc: '人大中特理论与实践精简题库、自然辩证法与学术论文写作纪要'
+                }
+            ];
 
-            /* ---------- 统计与计数 ---------- */
-            var totalCards = document.querySelectorAll('.card.resource').length;
-            document.getElementById('statTotal').textContent = totalCards;
-            document.getElementById('statCats').textContent = sections.length;
+            /* ============ 2. 全站 50 份社科与金融资源清单 ============ */
+            var RESOURCES = [
+                // --- 播客与速记工具 (5) ---
+                {
+                    id: 'podcast', cat: 'tools', icon: '🎙️', hl: true, badge: '精选',
+                    title: '播客频道 · 复习带背',
+                    desc: '政治学音频、国政经专题与 IPE 必背人物分频道整理，支持后台播放，碎片时间稳定推进复习。',
+                    href: 'podcast.html', tag: '音频 · 多频道', formats: ['interactive']
+                },
+                {
+                    id: 'quiz', cat: 'tools', icon: '🎴', hl: true,
+                    title: '六门核心课 · 考点背诵助手',
+                    desc: '随机抽题、自评会/不会、错题库与正确率统计，手机端优先的碎片刷题助手。',
+                    href: 'quiz.html', tag: '刷题助手', formats: ['bank', 'interactive'], progressKey: 'quiz'
+                },
+                {
+                    id: 'review-ppt', cat: 'tools', icon: '⚡', hl: true,
+                    title: '六门核心课 · 考点速记 PPT',
+                    desc: '全屏卡片式背诵，重点图解 + 逐条动效，适合手机端考前突击记忆。',
+                    href: 'review_ppt.html', tag: 'H5 速记', formats: ['interactive']
+                },
+                {
+                    id: 'mindmap', cat: 'tools', icon: '🧠',
+                    title: '六门核心课 · 复习脑图',
+                    desc: '高亮关键词记忆，支持自测挑战模式与径向布局切换，强化跨章节逻辑关联。',
+                    href: 'mindmap.html', tag: '交互脑图', formats: ['interactive']
+                },
+                {
+                    id: 'quiz-analysis', cat: 'tools', icon: '📊', hl: true,
+                    title: '政治学真题 · 高频词与套路分析',
+                    desc: '138 题高频词、答题套路、词族速查与题目关联图谱，七大维度全景拆解政治学统考命题规律。',
+                    href: 'quiz-analysis.html', tag: '命题分析', formats: ['bank', 'interactive']
+                },
 
-            tabButtons.forEach(function (btn) {
-                var tab = btn.dataset.tab;
-                var n = 0;
-                if (tab === 'all') {
-                    n = totalCards;
-                } else {
-                    sections.forEach(function (s) {
-                        if (s.dataset.tab === tab) n += s.querySelectorAll('.resource').length;
+                // --- 宏观与金融看板 (4) ---
+                {
+                    id: 'crisis-watch', cat: 'dashboards', icon: '🚨', hl: true,
+                    title: '危机监测作战台',
+                    desc: '四类危机指纹（信贷 / 利率 / 服务停摆 / 滞胀）逐日显影，叠加 SPY 回撤地震仪与「幸存者排序」剧本。',
+                    href: 'crisis-watch/%E5%8D%B1%E6%9C%BA%E7%9B%91%E6%B5%8B%E4%BD%9C%E6%88%98%E5%8F%B0.html',
+                    tag: '每日自动诊断', formats: ['dashboard']
+                },
+                {
+                    id: 'finra-margin', cat: 'dashboards', icon: '📈', hl: true,
+                    title: 'FINRA 美股融资杠杆看板',
+                    desc: '基于 FINRA 官方保证金统计数据，可视化美股投资者融资债务、净信用余额与 S&P 500 的历史杠杆共振。',
+                    href: 'finra-margin/index.html', tag: '官方月度数据', formats: ['dashboard']
+                },
+                {
+                    id: 'us-debt', cat: 'dashboards', icon: '💸', hl: true,
+                    title: '美债实时监控看板',
+                    desc: '美国国债总额、利息燃烧速度与趣味对比的实时滚动看板，中英双语切换，直观测算美元体系债务扩张节奏。',
+                    href: 'us-debt/%E7%BE%8E%E5%80%BA%E5%AE%9E%E6%97%B6%E7%9B%91%E6%8E%A7%E7%9C%8B%E6%9D%BF.html',
+                    tag: '实时看板', formats: ['dashboard']
+                },
+                {
+                    id: 'sovereign-debt-2026q3', cat: 'dashboards', icon: '🌐', hl: true,
+                    title: '主权债务危机边缘评估 · 2026Q3',
+                    desc: '2022 加息周期以来的全球主权债务账单梳理：重点经济体再融资压力、利息负担与风险脆弱性横向评估。',
+                    href: '%E4%B8%BB%E6%9D%83%E5%80%BA%E5%8A%A1%E5%8D%B1%E6%9C%BA%E8%BE%B9%E7%BC%98%E8%AF%84%E4%BC%B0-2026Q3.html',
+                    tag: '季度专题评估', formats: ['dashboard']
+                },
+
+                // --- 互动研学页游 (4 核心 + 11 纪年 = 15) ---
+                {
+                    id: 'games-hub', cat: 'games', icon: '🕹️', hl: true, badge: 'Arcade',
+                    title: '研学游戏馆 · 总入口',
+                    desc: '把复习题做成能玩的东西：执政与交易模拟、真题挖空连击、十一卷纪年通关，同一间档案室持续上新。',
+                    href: 'games/', tag: '全馆目录', formats: ['interactive']
+                },
+                {
+                    id: 'statecraft', cat: 'games', icon: '🏯', hl: true, badge: '旗舰',
+                    title: '庙算 · 执政模拟',
+                    desc: '扮演虚构国家「华胥」首席执政官，在美元潮汐里执政十二个季度：三元悖论、外储冲销、货币错配与召对答题。',
+                    href: 'games/statecraft/', tag: '执政模拟', formats: ['interactive']
+                },
+                {
+                    id: 'harvest', cat: 'games', icon: '🦅', hl: true, badge: '旗舰',
+                    title: '猎潮 · 华尔街收割模拟',
+                    desc: '《庙算》的另一面：坐在交易台一侧，用做空、主权 CDS、波动率与抄底仓位穿越 1982–2012 六场真实危机。',
+                    href: 'games/harvest/', tag: '交易模拟', formats: ['interactive']
+                },
+                {
+                    id: 'cloze-combo', cat: 'games', icon: '🎯', hl: true,
+                    title: '填空连击 · 模拟卷全考点挖空',
+                    desc: '翟东升课程 10 套模拟卷 137 道题面全量挖空：名词挖定义关键词，简答与论述挖标准作答采分点。',
+                    href: 'games/cloze-combo/', tag: '挖空刷题', formats: ['bank', 'interactive'], progressKey: 'cloze'
+                },
+                // 11 卷纪年专题页游（折叠展示）
+                {
+                    id: 'ch-fx-reserves', cat: 'games', chronicle: true, icon: '🏛️',
+                    title: '外储纪年 · 外汇储备',
+                    desc: '含义 → 成因 → 代价 → 分摊，七卷因果链通关',
+                    href: 'games/fx-reserves/', tag: '纪年页游', formats: ['interactive']
+                },
+                {
+                    id: 'ch-fx-rate', cat: 'games', chronicle: true, icon: '💱',
+                    title: '汇改纪年 · 人民币汇率',
+                    desc: '估值水平、七阶段汇改、老龄化升值与操纵指控',
+                    href: 'games/fx-rate/', tag: '纪年页游', formats: ['interactive']
+                },
+                {
+                    id: 'ch-rmb-intl', cat: 'games', chronicle: true, icon: '🚢',
+                    title: '出海纪年 · 人民币国际化',
+                    desc: '六步功能补齐链、日元反面教材与商品锚杠杆',
+                    href: 'games/rmb-intl/', tag: '纪年页游', formats: ['interactive']
+                },
+                {
+                    id: 'ch-gold-std', cat: 'games', chronicle: true, icon: '⚖️',
+                    title: '金锚纪年 · 金本位制度',
+                    desc: '三形态、休谟五步闭环、三重欺骗与商品锚换信用锚',
+                    href: 'games/gold-std/', tag: '纪年页游', formats: ['interactive']
+                },
+                {
+                    id: 'ch-bretton', cat: 'games', chronicle: true, icon: '🌊',
+                    title: '潮汐纪年 · 布雷顿森林与牙买加',
+                    desc: '双挂钩、主动违约、石油美元真锚与放水收割',
+                    href: 'games/bretton/', tag: '纪年页游', formats: ['interactive']
+                },
+                {
+                    id: 'ch-center-periphery', cat: 'games', chronicle: true, icon: '🪐',
+                    title: '圈层纪年 · 中心-外围体系',
+                    desc: '依附之网、套叠等级结构、四种生存与中国破局',
+                    href: 'games/center-periphery/', tag: '纪年页游', formats: ['interactive']
+                },
+                {
+                    id: 'ch-monetary-tools', cat: 'games', chronicle: true, icon: '🚰',
+                    title: '水阀纪年 · 货币政策工具',
+                    desc: '三大对冲池、成本承担者选择与央行独立性批判',
+                    href: 'games/monetary-tools/', tag: '纪年页游', formats: ['interactive']
+                },
+                {
+                    id: 'ch-crisis-history', cat: 'games', chronicle: true, icon: '📉',
+                    title: '危机纪年 · 全球金融危机史',
+                    desc: '美元周期清算、三灾类型、传染之链与统币分财',
+                    href: 'games/crisis-history/', tag: '纪年页游', formats: ['interactive']
+                },
+                {
+                    id: 'ch-us-hegemony', cat: 'games', chronicle: true, icon: '👑',
+                    title: '特权纪年 · 美元霸权与美国政策',
+                    desc: '嚣张特权、债务上限伪问题、危机强化霸权与以贸解财',
+                    href: 'games/us-hegemony/', tag: '纪年页游', formats: ['interactive']
+                },
+                {
+                    id: 'ch-deglobalization', cat: 'games', chronicle: true, icon: '🧭',
+                    title: '退潮纪年 · 新自由主义与全球化',
+                    desc: '新自由主义四化、新华盛顿共识、脱钩去风险与拉美镜鉴',
+                    href: 'games/deglobalization/', tag: '纪年页游', formats: ['interactive']
+                },
+                {
+                    id: 'ch-cycles', cat: 'games', chronicle: true, icon: '📊',
+                    title: '长波纪年 · 经济周期与理论模型',
+                    desc: '汇率三件套、微笑曲线、康波长波与债务四派光谱',
+                    href: 'games/cycles/', tag: '纪年页游', formats: ['interactive']
+                },
+
+                // --- 国际政治经济学 (IPE) (12) ---
+                {
+                    id: 'icpe-15', cat: 'ipe', icon: '📘', hl: true,
+                    title: '国际与比较政治经济学研究 · 15套模拟卷答案',
+                    desc: '15 套模拟题去重整理：60 名词 + 39 简答 + 28 论述，含套卷索引与高频考点热度图。',
+                    href: '%E5%9B%BD%E5%85%B3%E5%A4%8D%E4%B9%A0/%E3%80%8A%E5%9B%BD%E9%99%85%E4%B8%8E%E6%AF%94%E8%BE%83%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E7%A0%94%E7%A9%B6%E3%80%8B%E6%A8%A1%E6%8B%9F%E5%8D%B7%E7%AD%94%E6%A1%88.html',
+                    tag: '模拟卷答案', formats: ['bank'], progressKey: 'icpe'
+                },
+                {
+                    id: 'mfipe-notes', cat: 'ipe', icon: '💱', hl: true,
+                    title: '货币与金融的国际政治经济学 · 复习笔记（翟东升）',
+                    desc: '13 个专题 + 补遗共 103 道题逐题作答：金本位、布雷顿森林、美元霸权、中心-外围与外汇储备。',
+                    href: '%E5%9B%BD%E5%85%B3%E5%A4%8D%E4%B9%A0/%E7%BF%9F%E4%B8%9C%E5%8D%87%E3%80%8A%E8%B4%A7%E5%B8%81%E4%B8%8E%E9%87%91%E8%9E%8D%E7%9A%84%E5%9B%BD%E9%99%85%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E3%80%8B%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html',
+                    tag: '课程笔记', formats: ['bank'], progressKey: 'mfipe'
+                },
+                {
+                    id: 'ipe-compare', cat: 'ipe', icon: '⚖️', hl: true,
+                    title: '两科 IPE 考试难度对比',
+                    desc: '基于两科模拟卷应试分析报告，从题型分值、命题风格与备考效率横向对比，给出时间分配建议。',
+                    href: '%E5%9B%BD%E5%85%B3%E5%A4%8D%E4%B9%A0/exam-comparison.html',
+                    tag: '选课与备考', formats: ['bank']
+                },
+                {
+                    id: 'mfipe-mindmap', cat: 'ipe', icon: '🧠',
+                    title: '货币金融 IPE · 模拟题全脑图',
+                    desc: '《货币与金融的国际政治经济学》模拟题考点脑图化呈现，带参考答案，适合考前一图串联。',
+                    href: '国关复习/mfipe-mindmap.html', tag: '交互脑图', formats: ['interactive']
+                },
+                {
+                    id: 'mfipe-charts', cat: 'ipe', icon: '🗂️',
+                    title: '货币与金融的国际政治经济学 · 图表集',
+                    desc: '全课程机制图与因果关系图汇编，排版适配纸质打印，考前一眼回看关键传导链路。',
+                    href: '%E5%9B%BD%E5%85%B3%E5%A4%8D%E4%B9%A0/%E7%BF%9F%E4%B8%9C%E5%8D%87%E3%80%8A%E8%B4%A7%E5%B8%81%E4%B8%8E%E9%87%91%E8%9E%8D%E7%9A%84%E5%9B%BD%E9%99%85%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E3%80%8B%E5%9B%BE%E8%A1%A8%E9%9B%86-%E6%89%93%E5%8D%B0%E7%89%88.html',
+                    tag: '打印图表集', formats: ['print']
+                },
+                {
+                    id: 'icpe-roadmap', cat: 'ipe', icon: '🧭',
+                    title: '国际与比较政治经济学研究 · 理论框架与路线图',
+                    desc: '三大范式（重商/自由/结构）一图总览 + 五大必背理论链、方法论工具箱与概念辨析，A4 打印版。',
+                    href: '%E5%9B%BD%E5%85%B3%E5%A4%8D%E4%B9%A0/%E3%80%8A%E5%9B%BD%E9%99%85%E4%B8%8E%E6%AF%94%E8%BE%83%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E7%A0%94%E7%A9%B6%E3%80%8B%E7%90%86%E8%AE%BA%E6%A1%86%E6%9E%B6%E4%B8%8E%E8%83%8C%E8%AF%B5%E8%B7%AF%E7%BA%BF%E5%9B%BE-%E6%89%93%E5%8D%B0%E7%89%88.html',
+                    tag: '打印路线图', formats: ['print']
+                },
+                {
+                    id: 'icpe-analysis', cat: 'ipe', icon: '📈',
+                    title: '国际与比较政治经济学研究 · 应试分析',
+                    desc: '基于模拟卷的应试分析报告：题型分值结构、高频考点与命题风格拆解。',
+                    href: '国关复习/exam-analysis-icpe.html', tag: '应试分析', formats: ['bank']
+                },
+                {
+                    id: 'mfipe-analysis', cat: 'ipe', icon: '📉',
+                    title: '货币与金融的国际政治经济学 · 应试分析',
+                    desc: '货币金融 IPE 应试分析报告：10 套模拟卷考点热力图、题型规律与答题公式拆解。',
+                    href: '国关复习/exam-analysis-mfipe.html', tag: '应试分析', formats: ['bank']
+                },
+                {
+                    id: 'ipe-industry', cat: 'ipe', icon: '🏭',
+                    title: '产业发展的政治经济学 · 复习题',
+                    desc: '产业政策、国家竞争优势及相关课程考点梳理。',
+                    href: '国关复习/《产业发展的政治经济学》复习题.html', tag: '课程复习', formats: ['bank']
+                },
+                {
+                    id: 'ipe-cycles', cat: 'ipe', icon: '🔄',
+                    title: '全球周期分析 · 复习资料',
+                    desc: '长波理论、经济周期与全球格局演变要点整理。',
+                    href: '国关复习/《全球周期分析》复习资料.html', tag: '课程复习', formats: ['bank']
+                },
+                {
+                    id: 'ipe-lit', cat: 'ipe', icon: '📖',
+                    title: '国际与经济学文献导读 · 复习指南',
+                    desc: '经典文献脉络梳理与核心思想总结。',
+                    href: '国关复习/《国际与经济学文献导读》复习指南.html', tag: '课程复习', formats: ['bank']
+                },
+                {
+                    id: 'ipe-energy', cat: 'ipe', icon: '🌱',
+                    title: '能源与环境政治经济学 · 复习指南',
+                    desc: '双碳目标、能源安全与环境政治前沿专题。',
+                    href: '国关复习/《能源与环境政治经济学研究》复习指南.html', tag: '课程复习', formats: ['bank']
+                },
+
+                // --- 政治学与国际关系 (10) ---
+                {
+                    id: 'ir-index', cat: 'ir', icon: '🗂️', hl: true,
+                    title: '国关复习资料总目录',
+                    desc: '政治学、国际关系、IPE 与通识专题一站式索引，支持标题搜索与快速定位。',
+                    href: '国关复习/index.html', tag: '目录索引', formats: ['bank']
+                },
+                {
+                    id: 'pol-grid', cat: 'ir', icon: '📊',
+                    title: '政治学统考真题 · 按年份总览 (2004–2025)',
+                    desc: '同等学力申硕政治学综合历年考题按年份与分值网格排列全览。',
+                    href: '国关复习/Political Science Exam Topics Card View with Fixed Grid Layout (2004-2022).html',
+                    tag: '历年真题', formats: ['bank']
+                },
+                {
+                    id: 'pol-types', cat: 'ir', icon: '📂',
+                    title: '政治学统考真题 · 按题型分类 (2004–2025)',
+                    desc: '按名词解释、简答、论述等题型归类的历年真题复习视图。',
+                    href: '国关复习/Political Science Exam Topics Card View with Question Types (2004-2022).html',
+                    tag: '题型分类', formats: ['bank']
+                },
+                {
+                    id: 'pol-terms', cat: 'ir', icon: '📝',
+                    title: '政治学统考 · 名词解释（打印版）',
+                    desc: '30 个核心概念按政治学 / 科社 / 国关分类，含标准作答、举例与记忆要点，支持打印。',
+                    href: '名词解释.html', tag: '打印版', formats: ['bank', 'print']
+                },
+                {
+                    id: 'ir-history', cat: 'ir', icon: '📜',
+                    title: '现当代国际关系史时间线',
+                    desc: '近现代至当代关键国际事件、条约格局与理论节点时间轴梳理。',
+                    href: '国关复习/国际关系史.html', tag: '历史时间线', formats: ['bank']
+                },
+                {
+                    id: 'ir-inst-ans', cat: 'ir', icon: '🏛️',
+                    title: '国际关系的制度分析方法 · 复习题答案',
+                    desc: '全面涵盖制度分析核心知识点与课后复习题完整解答。',
+                    href: '国关复习/《国际关系的制度分析方法》_复习题答案.html', tag: '习题答案', formats: ['bank']
+                },
+                {
+                    id: 'ir-inst-gemini', cat: 'ir', icon: '✨',
+                    title: '国际关系的制度分析方法 · Gemini 精要指南',
+                    desc: 'AI 辅助提炼的课程重点精要、核心框架与速查笔记。',
+                    href: '国关复习/《国际关系的制度分析方法》复习指南_gemini.html', tag: '考点精要', formats: ['bank']
+                },
+                {
+                    id: 'ir-essay', cat: 'ir', icon: '✍️',
+                    title: '国关课程 · 论述题答案汇总',
+                    desc: '10 道核心论述题完整答案集中汇总，附答题模板速查，便于考前集中背诵。',
+                    href: '国关复习/论述题答案汇总.html', tag: '论述汇总', formats: ['bank']
+                },
+                {
+                    id: 'ir-short', cat: 'ir', icon: '✏️',
+                    title: '国关课程 · 简答题答案汇总',
+                    desc: '核心简答题答案集中汇总，短平快过一遍高频考点。',
+                    href: '国关复习/简答题答案汇总.html', tag: '简答汇总', formats: ['bank']
+                },
+                {
+                    id: 'six-courses-print', cat: 'ir', icon: '📄',
+                    title: '六门课程核心复习题汇总 · 打印版',
+                    desc: '跨课程核心考点原始排版文档，适合纸质打印与通读。',
+                    href: '国关复习/六门课程核心复习题汇总.html', tag: '打印版', formats: ['bank', 'print']
+                },
+
+                // --- 思政 · 哲学与写作 (4) ---
+                {
+                    id: 'zhongte-258', cat: 'general', icon: '🇨🇳', hl: true, badge: '新上架',
+                    title: '中国特色社会主义理论与实践（含经济）· 人大精简题库',
+                    desc: '整合思政公共课版（206301）与 2025 新版经济版，475 题精简为 258 题，支持双版筛选、A/B/C 分级与背诵模式。',
+                    href: '%E5%9B%BD%E5%85%B3%E5%A4%8D%E4%B9%A0/%E3%80%8A%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E7%A4%BE%E4%BC%9A%E4%B8%BB%E4%B9%89%E7%90%86%E8%AE%BA%E4%B8%8E%E5%AE%9E%E8%B7%B5%EF%BC%88%E5%90%AB%E7%BB%8F%E6%B5%8E%EF%BC%89%E3%80%8B%E4%BA%BA%E5%A4%A7%E9%A2%98%E5%BA%93%E7%AD%94%E6%A1%88.html',
+                    tag: '258题 · 背诵版', formats: ['bank'], progressKey: 'zhongte'
+                },
+                {
+                    id: 'zrbzf-guide', cat: 'general', icon: '🧠',
+                    title: '自然辩证法 · 期末复习全攻略',
+                    desc: '科学技术观、方法论与辩证思维核心要点梳理。',
+                    href: '国关复习/《自然辩证法》期末复习全攻略.html', tag: '课程笔记', formats: ['bank']
+                },
+                {
+                    id: 'zrbzf-ans', cat: 'general', icon: '💡',
+                    title: '自然辩证法 · 复习题答案库',
+                    desc: '详尽的课后与考前习题解答，助力快速掌握高频简答与论述。',
+                    href: '国关复习/自然辩证法复习题答案.html', tag: '习题答案', formats: ['bank']
+                },
+                {
+                    id: 'paper-writing', cat: 'general', icon: '🖋️',
+                    title: '论文写作讲座纪要 · 嵇先白老师',
+                    desc: '论文选题、结构搭建与学术写作规范的专题讲座整理。',
+                    href: '国关复习/论文写作讲座纪要-嵇先白老师.html', tag: '学术写作', formats: ['bank']
+                }
+            ];
+
+            var CAT_MAP = {};
+            CATEGORIES.forEach(function (c) { CAT_MAP[c.id] = c; });
+            var RES_MAP = {};
+            RESOURCES.forEach(function (r) { RES_MAP[r.id] = r; });
+
+            /* ============ 3. 读取本机真实学习进度（零后端） ============ */
+            function safeJSON(key, fallback) {
+                try {
+                    var raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) {
+                    return fallback;
+                }
+            }
+
+            function readProgress() {
+                var zhongteArr = safeJSON('ruc_zhongte_unified_mastered_v2', []);
+                var mfipeArr = safeJSON('mfipe-done-v1', []);
+                var icpeArr = safeJSON('icpe-done-v1', []);
+                var quizMastered = safeJSON('quiz_mastered_ids', []);
+                var quizWrong = safeJSON('quiz_wrong_ids', []);
+                var clozeDB = safeJSON('clozeCombo.v1', null);
+                var clozeDone = 0;
+                if (clozeDB && clozeDB.items && typeof clozeDB.items === 'object') {
+                    Object.keys(clozeDB.items).forEach(function (k) {
+                        if (clozeDB.items[k] && clozeDB.items[k].last === 1) clozeDone++;
                     });
                 }
-                var c = btn.querySelector('.tab-count');
-                if (c) c.textContent = n;
-            });
-
-            sections.forEach(function (s) {
-                var chip = s.querySelector('.section-count');
-                if (chip) chip.textContent = s.querySelectorAll('.resource').length + ' 个';
-            });
-
-            /* ---------- 搜索高亮 ---------- */
-            function escapeRegExp(str) {
-                return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            }
-
-            function highlightIn(el, term) {
-                if (!el.dataset.orig) el.dataset.orig = el.innerHTML;
-                el.innerHTML = el.dataset.orig;
-                if (!term) return;
-                var rx = new RegExp('(' + escapeRegExp(term) + ')', 'gi');
-                var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-                var nodes = [];
-                while (walker.nextNode()) nodes.push(walker.currentNode);
-                nodes.forEach(function (node) {
-                    if (!rx.test(node.nodeValue)) return;
-                    rx.lastIndex = 0;
-                    var span = document.createElement('span');
-                    span.innerHTML = node.nodeValue.replace(rx, '<mark>$1</mark>');
-                    node.parentNode.replaceChild(span, node);
-                });
-            }
-
-            function clearHighlights(card) {
-                card.querySelectorAll('.card-title, .card-desc').forEach(function (el) {
-                    if (el.dataset.orig) {
-                        el.innerHTML = el.dataset.orig;
+                return {
+                    zhongte: {
+                        id: 'zhongte-258', name: '中特理论与实践（人大题库）',
+                        done: Array.isArray(zhongteArr) ? zhongteArr.length : 0, total: 258
+                    },
+                    mfipe: {
+                        id: 'mfipe-notes', name: '货币金融 IPE · 复习笔记',
+                        done: Array.isArray(mfipeArr) ? mfipeArr.length : 0, total: 103
+                    },
+                    icpe: {
+                        id: 'icpe-15', name: '国际与比较政治经济学 · 15套卷',
+                        done: Array.isArray(icpeArr) ? icpeArr.length : 0, total: 127
+                    },
+                    cloze: {
+                        id: 'cloze-combo', name: '填空连击 · 模拟卷全考点',
+                        done: clozeDone, total: 159
+                    },
+                    quiz: {
+                        id: 'quiz', name: '六门核心课 · 考点背诵助手',
+                        done: Array.isArray(quizMastered) ? quizMastered.length : 0, total: 136,
+                        extra: Array.isArray(quizWrong) && quizWrong.length ? ('错题 ' + quizWrong.length) : ''
                     }
-                });
+                };
             }
 
-            /* ---------- 筛选 ---------- */
-            function applyFilters() {
-                var rawTerm = searchInput.value.trim();
-                var term = rawTerm.toLowerCase();
-                var visibleTotal = 0;
+            var PROGRESS = readProgress();
 
-                sections.forEach(function (section) {
-                    var tabMatches = (activeTab === 'all' || activeTab === section.dataset.tab);
-                    var anyVisible = false;
+            /* ============ 4. 本机状态（星标 / 最近访问 / 视图模式） ============ */
+            var RECENT_KEY = 'hub_recent_v1';
+            var STAR_KEY = 'hub_starred_v1';
+            var VIEW_KEY = 'hub_view_v1';
 
-                    section.querySelectorAll('.resource').forEach(function (card) {
-                        var titleEl = card.querySelector('.card-title');
-                        var descEl = card.querySelector('.card-desc');
-                        var tagEl = card.querySelector('.card-tag');
-                        var haystack = (titleEl.textContent + ' ' + descEl.textContent + ' ' +
-                            (tagEl ? tagEl.textContent : '')).toLowerCase();
-                        var termMatch = term === '' || haystack.indexOf(term) !== -1;
-                        var show = tabMatches && termMatch;
+            var starredIds = safeJSON(STAR_KEY, []);
+            if (!Array.isArray(starredIds)) starredIds = [];
+            var recentIds = safeJSON(RECENT_KEY, []);
+            if (!Array.isArray(recentIds)) recentIds = [];
+            recentIds = recentIds.filter(function (id) { return !!RES_MAP[id]; });
 
-                        card.style.display = show ? '' : 'none';
-                        if (show) {
-                            anyVisible = true;
-                            visibleTotal++;
-                            clearHighlights(card);
-                            if (term) {
-                                highlightIn(titleEl, rawTerm);
-                                highlightIn(descEl, rawTerm);
-                            }
-                        }
+            var state = {
+                space: 'all',        // 'all' | 'starred' | 'recent' | category.id
+                format: 'all',       // 'all' | 'bank' | 'dashboard' | 'interactive' | 'print'
+                view: (localStorage.getItem(VIEW_KEY) === 'card') ? 'card' : 'list',
+                chroniclesOpen: false,
+                cmdOpen: false,
+                cmdScope: 'all',
+                cmdQuery: '',
+                cmdSelected: 0
+            };
+
+            function saveStars() {
+                try { localStorage.setItem(STAR_KEY, JSON.stringify(starredIds)); } catch (e) { }
+            }
+
+            function recordVisit(id) {
+                if (!RES_MAP[id]) return;
+                recentIds = [id].concat(recentIds.filter(function (x) { return x !== id; })).slice(0, 8);
+                try { localStorage.setItem(RECENT_KEY, JSON.stringify(recentIds)); } catch (e) { }
+            }
+
+            function toggleStar(id) {
+                if (starredIds.indexOf(id) !== -1) {
+                    starredIds = starredIds.filter(function (x) { return x !== id; });
+                } else {
+                    starredIds.unshift(id);
+                }
+                saveStars();
+                renderAll();
+            }
+
+            /* ============ 5. 工具函数 ============ */
+            function esc(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function highlightText(str, q) {
+                var safe = esc(str);
+                if (!q) return safe;
+                var escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                return safe.replace(new RegExp('(' + escaped + ')', 'gi'), '<mark>$1</mark>');
+            }
+
+            function matchesFormat(item, fmt) {
+                return fmt === 'all' || (item.formats && item.formats.indexOf(fmt) !== -1);
+            }
+
+            function progressPillHtml(item) {
+                if (!item.progressKey || !PROGRESS[item.progressKey]) return '';
+                var p = PROGRESS[item.progressKey];
+                if (p.done <= 0) return '';
+                var pct = Math.min(100, Math.round((p.done / p.total) * 100));
+                return '<span class="mini-prog" title="本机已掌握进度">✓ ' + p.done + '/' + p.total + ' (' + pct + '%)</span>';
+            }
+
+            /* ============ 6. 渲染左侧导航 ============ */
+            var sidebarNav = document.getElementById('sidebarNav');
+
+            function renderSidebar() {
+                var html = '';
+
+                // Group 0: 工作台
+                html += '<div class="nav-group"><div class="nav-group-label">工作台</div>';
+                html += navItemHtml('all', '🗂️', '总览', RESOURCES.length, '');
+                html += navItemHtml('starred', '⭐', '星标置顶', starredIds.length, '');
+                html += navItemHtml('recent', '🕒', '最近访问', recentIds.length, '');
+                html += '</div>';
+
+                // Group 1 & 2 from CATEGORIES
+                ['工具与看板', '学科知识库'].forEach(function (grp) {
+                    html += '<div class="nav-group"><div class="nav-group-label">' + grp + '</div>';
+                    CATEGORIES.filter(function (c) { return c.group === grp; }).forEach(function (c) {
+                        var count = RESOURCES.filter(function (r) { return r.cat === c.id; }).length;
+                        html += navItemHtml(c.id, c.emoji, c.shortName, count, c.color);
                     });
-
-                    section.style.display = (tabMatches && anyVisible) ? '' : 'none';
+                    html += '</div>';
                 });
 
-                // 清除按钮与快捷键提示互斥显示
-                searchClear.classList.toggle('show', rawTerm.length > 0);
-                var kbd = document.querySelector('.search-kbd');
-                if (kbd) kbd.style.visibility = rawTerm.length > 0 ? 'hidden' : '';
+                sidebarNav.innerHTML = html;
+            }
 
-                // 结果提示条（仅搜索时显示）
-                if (rawTerm.length > 0) {
-                    resultCount.textContent = visibleTotal;
-                    resultTerm.textContent = rawTerm;
-                    resultInfo.hidden = false;
+            function navItemHtml(id, emoji, label, count, color) {
+                var active = state.space === id ? ' active' : '';
+                var lead = color
+                    ? '<span class="nav-dot" style="--c:' + color + '"></span>'
+                    : '<span class="nav-emoji" aria-hidden="true">' + emoji + '</span>';
+                return '<button type="button" class="nav-item' + active + '" data-space="' + id + '">' +
+                    lead +
+                    '<span class="nav-label">' + esc(label) + '</span>' +
+                    '<span class="nav-count">' + count + '</span>' +
+                    '</button>';
+            }
+
+            /* ============ 7. 渲染顶部上下文 & Bento ============ */
+            var wsKicker = document.getElementById('wsKicker');
+            var wsTitle = document.getElementById('wsTitle');
+            var wsDesc = document.getElementById('wsDesc');
+            var bentoWrap = document.getElementById('bentoWrap');
+
+            function renderHeader() {
+                if (state.space === 'all') {
+                    wsKicker.textContent = 'WORKSPACE · SOCIAL SCIENCE & MACRO FINANCE';
+                    wsTitle.textContent = '总览 · 社科与金融工作台';
+                    wsDesc.textContent = '共 ' + RESOURCES.length + ' 份资源 · ' + CATEGORIES.length + ' 大领域 · 题库进度自动同步本机记录';
+                } else if (state.space === 'starred') {
+                    wsKicker.textContent = 'PINNED · BOOKMARKS';
+                    wsTitle.textContent = '星标置顶';
+                    wsDesc.textContent = '点击任意资源右侧的 ☆ 即可将高频题库或看板固定在这里，方便一键直达。';
+                } else if (state.space === 'recent') {
+                    wsKicker.textContent = 'HISTORY · RESUME STUDYING';
+                    wsTitle.textContent = '最近访问';
+                    wsDesc.textContent = '自动记录本机最近打开的 8 份资料，随时无缝回到上次进度。';
                 } else {
-                    resultInfo.hidden = true;
+                    var c = CAT_MAP[state.space];
+                    wsKicker.textContent = c.group.toUpperCase() + ' · SPACE';
+                    wsTitle.textContent = c.emoji + ' ' + c.name;
+                    wsDesc.textContent = c.desc;
+                }
+            }
+
+            function renderBento() {
+                if (state.space !== 'all' || state.format !== 'all') {
+                    bentoWrap.innerHTML = '';
+                    bentoWrap.hidden = true;
+                    return;
+                }
+                bentoWrap.hidden = false;
+
+                var progOrder = ['zhongte', 'mfipe', 'icpe', 'cloze', 'quiz'];
+                var totalDone = 0;
+                var totalAll = 0;
+                var progRows = progOrder.map(function (k) {
+                    var p = PROGRESS[k];
+                    var item = RES_MAP[p.id];
+                    totalDone += p.done;
+                    totalAll += p.total;
+                    var pct = Math.min(100, Math.round((p.done / p.total) * 100));
+                    var sub = p.done > 0
+                        ? ('已掌握 ' + pct + '%' + (p.extra ? (' · ' + p.extra) : ''))
+                        : ('待开始 · 共 ' + p.total + ' 题');
+                    return '<a class="progress-row" href="' + item.href + '" data-visit="' + item.id + '">' +
+                        '<div><div class="progress-name">' + esc(p.name) + '</div><div class="progress-meta">' + esc(sub) + '</div></div>' +
+                        '<div class="progress-bar-track"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>' +
+                        '<div class="progress-num">' + p.done + '/' + p.total + '</div>' +
+                        '</a>';
+                }).join('');
+
+                function renderQuickRows(ids, emptyText) {
+                    if (!ids.length) {
+                        return '<div class="quick-empty">' + esc(emptyText) + '</div>';
+                    }
+                    return '<div class="quick-list">' + ids.slice(0, 3).map(function (id) {
+                        var r = RES_MAP[id];
+                        if (!r) return '';
+                        return '<a class="quick-row" href="' + r.href + '" data-visit="' + r.id + '">' +
+                            '<span class="quick-ico" aria-hidden="true">' + r.icon + '</span>' +
+                            '<span class="quick-name">' + esc(r.title) + '</span>' +
+                            '<span class="quick-tag">' + esc(r.tag) + '</span>' +
+                        '</a>';
+                    }).join('') + '</div>';
                 }
 
-                // 空状态
-                emptyState.classList.toggle('show', visibleTotal === 0);
+                var recentHeadAction = recentIds.length
+                    ? '<button type="button" class="bento-link" data-jump-space="recent">全部 ' + recentIds.length + ' →</button>'
+                    : '<span class="bento-sub">0 项</span>';
+
+                var starHeadAction = starredIds.length
+                    ? '<button type="button" class="bento-link" data-jump-space="starred">全部 ' + starredIds.length + ' →</button>'
+                    : '<span class="bento-sub">0 项</span>';
+
+                bentoWrap.innerHTML =
+                    '<div class="bento-grid">' +
+                        '<div class="bento-card">' +
+                            '<div class="bento-head">' +
+                                '<div class="bento-title"><span>🎯</span><span>核心题库 · 本机进度</span></div>' +
+                                '<div class="bento-sub">' + totalDone + ' / ' + totalAll + ' 题</div>' +
+                            '</div>' +
+                            '<div class="progress-list">' + progRows + '</div>' +
+                        '</div>' +
+                        '<div class="bento-right">' +
+                            '<div class="bento-card">' +
+                                '<div class="bento-head">' +
+                                    '<div class="bento-title"><span>🕒</span><span>最近访问</span></div>' +
+                                    recentHeadAction +
+                                '</div>' +
+                                renderQuickRows(recentIds, '从工作台打开任意题库、笔记或看板后，会自动记录在这里方便续学。') +
+                            '</div>' +
+                            '<div class="bento-card">' +
+                                '<div class="bento-head">' +
+                                    '<div class="bento-title"><span>⭐</span><span>星标置顶</span></div>' +
+                                    starHeadAction +
+                                '</div>' +
+                                renderQuickRows(starredIds, '点击任意资源右侧的 ☆，即可把高频题库或看板固定到这里。') +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
             }
 
-            function resetAll() {
-                searchInput.value = '';
-                activeTab = 'all';
-                tabButtons.forEach(function (b) {
-                    var on = b.dataset.tab === 'all';
-                    b.classList.toggle('active', on);
-                    b.setAttribute('aria-selected', on ? 'true' : 'false');
-                });
-                applyFilters();
+            /* ============ 8. 渲染主体资源列表 / 卡片 ============ */
+            var workspaceContent = document.getElementById('workspaceContent');
+
+            function renderItemRow(item, secColor) {
+                var isStar = starredIds.indexOf(item.id) !== -1;
+                var badge = item.badge ? '<span class="badge-new" style="--sec:' + secColor + '">' + esc(item.badge) + '</span>' : '';
+                return '<div class="res-row' + (item.hl ? ' is-hl' : '') + '" style="--sec:' + secColor + '">' +
+                    '<a class="res-row-link" href="' + item.href + '" data-visit="' + item.id + '">' +
+                        '<span class="res-ico" aria-hidden="true">' + item.icon + '</span>' +
+                        '<div class="res-main">' +
+                            '<div class="res-title-line"><span class="res-title">' + esc(item.title) + '</span>' + badge + '</div>' +
+                            '<div class="res-desc">' + esc(item.desc) + '</div>' +
+                        '</div>' +
+                    '</a>' +
+                    '<div class="res-right">' +
+                        progressPillHtml(item) +
+                        '<span class="tag-chip">' + esc(item.tag) + '</span>' +
+                        '<button type="button" class="star-btn' + (isStar ? ' starred' : '') + '" data-star="' + item.id + '" title="' + (isStar ? '取消星标' : '星标置顶') + '" aria-label="星标置顶">' + (isStar ? '★' : '☆') + '</button>' +
+                        '<span class="row-arrow" aria-hidden="true">→</span>' +
+                    '</div>' +
+                '</div>';
             }
 
-            searchInput.addEventListener('input', applyFilters);
+            function renderItemCard(item, secColor) {
+                var isStar = starredIds.indexOf(item.id) !== -1;
+                var badge = item.badge ? '<span class="badge-new" style="--sec:' + secColor + '">' + esc(item.badge) + '</span>' : '';
+                return '<div class="res-card' + (item.hl ? ' is-hl' : '') + '" style="--sec:' + secColor + '">' +
+                    '<div class="res-card-top">' +
+                        '<span class="res-ico" aria-hidden="true">' + item.icon + '</span>' +
+                        '<button type="button" class="star-btn' + (isStar ? ' starred' : '') + '" data-star="' + item.id + '" title="' + (isStar ? '取消星标' : '星标置顶') + '" aria-label="星标置顶">' + (isStar ? '★' : '☆') + '</button>' +
+                    '</div>' +
+                    '<a class="res-card-link" href="' + item.href + '" data-visit="' + item.id + '">' +
+                        '<div class="res-title-line"><span class="res-title">' + esc(item.title) + '</span>' + badge + '</div>' +
+                        '<div class="res-desc">' + esc(item.desc) + '</div>' +
+                        '<div class="res-card-foot">' +
+                            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
+                                '<span class="tag-chip">' + esc(item.tag) + '</span>' +
+                                progressPillHtml(item) +
+                            '</div>' +
+                            '<span class="row-arrow" aria-hidden="true">→</span>' +
+                        '</div>' +
+                    '</a>' +
+                '</div>';
+            }
 
-            searchClear.addEventListener('click', function () {
-                searchInput.value = '';
-                applyFilters();
-                searchInput.focus();
-            });
+            function renderItemsContainer(items, secColor) {
+                if (!items.length) return '';
+                if (state.view === 'card') {
+                    return '<div class="resource-grid">' + items.map(function (it) { return renderItemCard(it, secColor); }).join('') + '</div>';
+                }
+                return '<div class="resource-list">' + items.map(function (it) { return renderItemRow(it, secColor); }).join('') + '</div>';
+            }
 
-            resultReset.addEventListener('click', function () {
-                searchInput.value = '';
-                applyFilters();
-                searchInput.focus();
-            });
+            function renderChroniclesBox(chronicles) {
+                if (!chronicles.length) return '';
+                var open = state.chroniclesOpen;
+                var chips = chronicles.map(function (ch) {
+                    return '<a class="chip-card" href="' + ch.href + '" data-visit="' + ch.id + '">' +
+                        '<span class="chip-ico" aria-hidden="true">' + ch.icon + '</span>' +
+                        '<div class="chip-main">' +
+                            '<div class="chip-title">' + esc(ch.title) + '</div>' +
+                            '<div class="chip-desc">' + esc(ch.desc) + '</div>' +
+                        '</div>' +
+                        '<span class="row-arrow" aria-hidden="true">→</span>' +
+                    '</a>';
+                }).join('');
 
-            emptyReset.addEventListener('click', function () {
-                resetAll();
-                searchInput.focus();
-            });
+                return '<div class="chronicles-box' + (open ? ' is-open' : '') + '" id="chroniclesBox">' +
+                    '<button type="button" class="chronicles-toggle" id="chroniclesToggle" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="chroniclesBody">' +
+                        '<div class="chronicles-meta">' +
+                            '<div class="chronicles-title-row">' +
+                                '<span aria-hidden="true">📜</span>' +
+                                '<span>纪年专题页游 · 七卷通关合集</span>' +
+                                '<span class="chronicles-count">' + chronicles.length + ' 卷</span>' +
+                            '</div>' +
+                            '<div class="chronicles-preview">外储 · 汇改 · 出海 · 金锚 · 潮汐 · 圈层 · 水阀 · 危机 · 特权 · 退潮 · 长波</div>' +
+                        '</div>' +
+                        '<span class="chronicles-action">' +
+                            '<span>' + (open ? '收起' : ('展开 ' + chronicles.length + ' 卷')) + '</span>' +
+                            '<svg class="chronicles-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
+                        '</span>' +
+                    '</button>' +
+                    '<div class="chronicles-body" id="chroniclesBody"' + (open ? '' : ' hidden') + '>' +
+                        '<div class="chip-grid">' + chips + '</div>' +
+                    '</div>' +
+                '</div>';
+            }
 
-            tabButtons.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    tabButtons.forEach(function (b) {
-                        b.classList.remove('active');
-                        b.setAttribute('aria-selected', 'false');
+            function renderWorkspace() {
+                if (state.space === 'starred') {
+                    var starredItems = starredIds
+                        .map(function (id) { return RES_MAP[id]; })
+                        .filter(function (r) { return r && matchesFormat(r, state.format); });
+                    if (!starredItems.length) {
+                        workspaceContent.innerHTML =
+                            '<div class="empty-box">' +
+                                '<div class="emo">☆</div>' +
+                                '<h3>还没有星标置顶的资源</h3>' +
+                                '<p>在任意题库、笔记或看板右侧点击 ☆，即可将其固定在这里。</p>' +
+                                '<button type="button" class="btn-primary" data-jump-space="all">回到总览挑选</button>' +
+                            '</div>';
+                        return;
+                    }
+                    workspaceContent.innerHTML = renderItemsContainer(starredItems, 'var(--brass)');
+                    return;
+                }
+
+                if (state.space === 'recent') {
+                    var recItems = recentIds
+                        .map(function (id) { return RES_MAP[id]; })
+                        .filter(function (r) { return r && matchesFormat(r, state.format); });
+                    if (!recItems.length) {
+                        workspaceContent.innerHTML =
+                            '<div class="empty-box">' +
+                                '<div class="emo">🕒</div>' +
+                                '<h3>暂无最近访问记录</h3>' +
+                                '<p>从本工作台打开任意资料后，这里会自动记住你的学习足迹。</p>' +
+                                '<button type="button" class="btn-primary" data-jump-space="all">回到总览</button>' +
+                            '</div>';
+                        return;
+                    }
+                    workspaceContent.innerHTML = renderItemsContainer(recItems, 'var(--accent)');
+                    return;
+                }
+
+                var targetCats = state.space === 'all' ? CATEGORIES : [CAT_MAP[state.space]];
+                var sectionsHtml = '';
+
+                targetCats.forEach(function (cat) {
+                    var catItems = RESOURCES.filter(function (r) {
+                        return r.cat === cat.id && matchesFormat(r, state.format);
                     });
-                    btn.classList.add('active');
-                    btn.setAttribute('aria-selected', 'true');
-                    activeTab = btn.dataset.tab;
-                    applyFilters();
+                    if (!catItems.length) return;
 
-                    // 滚动到工具栏吸附位置，让筛选结果立即可见
-                    var y = toolbar.getBoundingClientRect().top + window.pageYOffset - 12;
-                    window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
+                    var mainItems = catItems.filter(function (r) { return !r.chronicle; });
+                    var chronicles = catItems.filter(function (r) { return !!r.chronicle; });
+
+                    sectionsHtml += '<section class="section-block" style="--sec:' + cat.color + '">' +
+                        '<div class="section-head">' +
+                            '<span class="section-dot"></span>' +
+                            '<h2 class="section-title">' + cat.emoji + ' ' + esc(cat.name) + '</h2>' +
+                            '<span class="section-count">' + catItems.length + '</span>' +
+                            '<span class="section-line" aria-hidden="true"></span>' +
+                        '</div>' +
+                        renderItemsContainer(mainItems, cat.color) +
+                        renderChroniclesBox(chronicles) +
+                    '</section>';
                 });
+
+                if (!sectionsHtml) {
+                    workspaceContent.innerHTML =
+                        '<div class="empty-box">' +
+                            '<div class="emo">🔍</div>' +
+                            '<h3>当前筛选条件下没有匹配资源</h3>' +
+                            '<p>试试切换形态筛选，或按 ⌘K 搜索全站全部 50 份资源。</p>' +
+                            '<button type="button" class="btn-primary" id="resetFilterBtn">显示全部形态</button>' +
+                        '</div>';
+                    return;
+                }
+
+                workspaceContent.innerHTML = sectionsHtml;
+            }
+
+            function renderAll() {
+                PROGRESS = readProgress();
+                renderSidebar();
+                renderHeader();
+                renderBento();
+                renderWorkspace();
+                document.getElementById('viewListBtn').classList.toggle('active', state.view === 'list');
+                document.getElementById('viewCardBtn').classList.toggle('active', state.view === 'card');
+                document.querySelectorAll('#formatPills .pill-btn').forEach(function (btn) {
+                    btn.classList.toggle('active', btn.dataset.fmt === state.format);
+                });
+            }
+
+            /* ============ 9. ⌘K 命令面板逻辑 ============ */
+            var cmdOverlay = document.getElementById('cmdOverlay');
+            var cmdInput = document.getElementById('cmdInput');
+            var cmdResults = document.getElementById('cmdResults');
+            var cmdCount = document.getElementById('cmdCount');
+            var currentCmdItems = [];
+
+            function getCmdMatches() {
+                var q = state.cmdQuery.trim().toLowerCase();
+                return RESOURCES.filter(function (item) {
+                    if (!matchesFormat(item, state.cmdScope)) return false;
+                    if (!q) return true;
+                    var catName = CAT_MAP[item.cat] ? CAT_MAP[item.cat].name : '';
+                    var hay = (item.title + ' ' + item.desc + ' ' + item.tag + ' ' + catName).toLowerCase();
+                    return hay.indexOf(q) !== -1;
+                });
+            }
+
+            function renderCmdResults() {
+                currentCmdItems = getCmdMatches();
+                if (state.cmdSelected >= currentCmdItems.length) state.cmdSelected = 0;
+                cmdCount.textContent = currentCmdItems.length + ' 项结果';
+
+                if (!currentCmdItems.length) {
+                    cmdResults.innerHTML = '<div class="cmd-empty">没有找到与「' + esc(state.cmdQuery) + '」匹配的资源</div>';
+                    return;
+                }
+
+                var grouped = {};
+                var order = [];
+                currentCmdItems.forEach(function (item, idx) {
+                    if (!grouped[item.cat]) {
+                        grouped[item.cat] = [];
+                        order.push(item.cat);
+                    }
+                    grouped[item.cat].push({ item: item, idx: idx });
+                });
+
+                var q = state.cmdQuery.trim();
+                var html = '';
+                order.forEach(function (catId) {
+                    var c = CAT_MAP[catId];
+                    html += '<div class="cmd-group-label">' + c.emoji + ' ' + esc(c.name) + '</div>';
+                    grouped[catId].forEach(function (entry) {
+                        var it = entry.item;
+                        var sel = entry.idx === state.cmdSelected ? ' selected' : '';
+                        html += '<a class="cmd-item' + sel + '" href="' + it.href + '" data-cmd-idx="' + entry.idx + '" data-visit="' + it.id + '">' +
+                            '<span class="cmd-item-ico">' + it.icon + '</span>' +
+                            '<div class="cmd-item-main">' +
+                                '<div class="cmd-item-title">' + highlightText(it.title, q) + '</div>' +
+                                '<div class="cmd-item-desc">' + highlightText(it.desc, q) + '</div>' +
+                            '</div>' +
+                            '<span class="tag-chip">' + esc(it.tag) + '</span>' +
+                        '</a>';
+                    });
+                });
+
+                cmdResults.innerHTML = html;
+                var activeEl = cmdResults.querySelector('.cmd-item.selected');
+                if (activeEl && activeEl.scrollIntoView) {
+                    activeEl.scrollIntoView({ block: 'nearest' });
+                }
+            }
+
+            function openCmd() {
+                state.cmdOpen = true;
+                state.cmdSelected = 0;
+                cmdOverlay.hidden = false;
+                cmdInput.value = state.cmdQuery;
+                renderCmdResults();
+                setTimeout(function () { cmdInput.focus(); cmdInput.select(); }, 10);
+            }
+
+            function closeCmd() {
+                state.cmdOpen = false;
+                cmdOverlay.hidden = true;
+            }
+
+            /* ============ 10. 事件绑定 ============ */
+            var sidebar = document.getElementById('sidebar');
+            var backdrop = document.getElementById('sidebarBackdrop');
+
+            function closeMobileSidebar() {
+                sidebar.classList.remove('open');
+                backdrop.classList.remove('show');
+            }
+
+            document.getElementById('menuToggle').addEventListener('click', function () {
+                sidebar.classList.toggle('open');
+                backdrop.classList.toggle('show');
             });
 
-            /* ---------- 键盘快捷键 ---------- */
+            backdrop.addEventListener('click', closeMobileSidebar);
+
+            sidebarNav.addEventListener('click', function (e) {
+                var btn = e.target.closest('.nav-item');
+                if (!btn) return;
+                state.space = btn.dataset.space;
+                state.format = 'all';
+                renderAll();
+                closeMobileSidebar();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            document.getElementById('brandHome').addEventListener('click', function (e) {
+                e.preventDefault();
+                state.space = 'all';
+                state.format = 'all';
+                renderAll();
+                closeMobileSidebar();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            document.getElementById('formatPills').addEventListener('click', function (e) {
+                var btn = e.target.closest('.pill-btn');
+                if (!btn) return;
+                state.format = btn.dataset.fmt;
+                renderAll();
+            });
+
+            document.getElementById('viewListBtn').addEventListener('click', function () {
+                state.view = 'list';
+                try { localStorage.setItem(VIEW_KEY, 'list'); } catch (e) { }
+                renderAll();
+            });
+
+            document.getElementById('viewCardBtn').addEventListener('click', function () {
+                state.view = 'card';
+                try { localStorage.setItem(VIEW_KEY, 'card'); } catch (e) { }
+                renderAll();
+            });
+
+            // 委托处理星标、折叠、访问记录与空状态跳转
+            document.addEventListener('click', function (e) {
+                var starBtn = e.target.closest('[data-star]');
+                if (starBtn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggleStar(starBtn.dataset.star);
+                    return;
+                }
+
+                var chronToggle = e.target.closest('#chroniclesToggle');
+                if (chronToggle) {
+                    state.chroniclesOpen = !state.chroniclesOpen;
+                    renderWorkspace();
+                    return;
+                }
+
+                var jumpBtn = e.target.closest('[data-jump-space]');
+                if (jumpBtn) {
+                    state.space = jumpBtn.dataset.jumpSpace;
+                    state.format = 'all';
+                    renderAll();
+                    return;
+                }
+
+                if (e.target.closest('#resetFilterBtn')) {
+                    state.format = 'all';
+                    renderAll();
+                    return;
+                }
+
+                var visitLink = e.target.closest('[data-visit]');
+                if (visitLink) {
+                    recordVisit(visitLink.dataset.visit);
+                }
+            });
+
+            // ⌘K 触发
+            document.getElementById('openCmdBtn').addEventListener('click', function () {
+                closeMobileSidebar();
+                openCmd();
+            });
+            document.getElementById('mobileCmdBtn').addEventListener('click', openCmd);
+
+            cmdOverlay.addEventListener('click', function (e) {
+                if (e.target === cmdOverlay) closeCmd();
+            });
+
+            cmdInput.addEventListener('input', function () {
+                state.cmdQuery = cmdInput.value;
+                state.cmdSelected = 0;
+                renderCmdResults();
+            });
+
+            document.getElementById('cmdScopes').addEventListener('click', function (e) {
+                var btn = e.target.closest('.cmd-scope-btn');
+                if (!btn) return;
+                state.cmdScope = btn.dataset.scope;
+                state.cmdSelected = 0;
+                document.querySelectorAll('#cmdScopes .cmd-scope-btn').forEach(function (b) {
+                    b.classList.toggle('active', b === btn);
+                });
+                renderCmdResults();
+                cmdInput.focus();
+            });
+
+            cmdResults.addEventListener('mousemove', function (e) {
+                var item = e.target.closest('.cmd-item');
+                if (!item) return;
+                var idx = parseInt(item.dataset.cmdIdx, 10);
+                if (!isNaN(idx) && idx !== state.cmdSelected) {
+                    state.cmdSelected = idx;
+                    cmdResults.querySelectorAll('.cmd-item').forEach(function (el) {
+                        el.classList.toggle('selected', parseInt(el.dataset.cmdIdx, 10) === idx);
+                    });
+                }
+            });
+
             document.addEventListener('keydown', function (e) {
+                if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    if (state.cmdOpen) closeCmd(); else openCmd();
+                    return;
+                }
+
                 var tag = (e.target.tagName || '').toLowerCase();
                 var typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
 
-                if (e.key === '/' && !typing) {
+                if (!state.cmdOpen && e.key === '/' && !typing) {
                     e.preventDefault();
-                    searchInput.focus();
-                    searchInput.select();
-                } else if (e.key === 'Escape' && e.target === searchInput) {
-                    if (searchInput.value) {
-                        searchInput.value = '';
-                        applyFilters();
-                    } else {
-                        searchInput.blur();
+                    openCmd();
+                    return;
+                }
+
+                if (!state.cmdOpen) return;
+
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeCmd();
+                } else if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    if (currentCmdItems.length) {
+                        state.cmdSelected = (state.cmdSelected + 1) % currentCmdItems.length;
+                        renderCmdResults();
+                    }
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    if (currentCmdItems.length) {
+                        state.cmdSelected = (state.cmdSelected - 1 + currentCmdItems.length) % currentCmdItems.length;
+                        renderCmdResults();
+                    }
+                } else if (e.key === 'Enter') {
+                    if (currentCmdItems[state.cmdSelected]) {
+                        e.preventDefault();
+                        var target = currentCmdItems[state.cmdSelected];
+                        recordVisit(target.id);
+                        window.location.href = target.href;
                     }
                 }
             });
 
-            /* ---------- 主题切换（含记忆） ---------- */
-            var themeToggle = document.getElementById('themeToggle');
-            var mediaDark = window.matchMedia('(prefers-color-scheme: dark)');
+            /* ============ 11. 深浅色切换 ============ */
+            function updateThemeLabel() {
+                var dark = document.documentElement.dataset.theme === 'dark';
+                var lbl = document.getElementById('themeLabel');
+                if (lbl) lbl.textContent = dark ? '切换纸白' : '切换深色';
+            }
 
-            themeToggle.addEventListener('click', function () {
+            function toggleTheme() {
                 var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
                 document.documentElement.dataset.theme = next;
                 try { localStorage.setItem('theme', next); } catch (e) { }
-            });
-
-            mediaDark.addEventListener('change', function (e) {
-                var stored = null;
-                try { stored = localStorage.getItem('theme'); } catch (err) { }
-                if (!stored) document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
-            });
-
-            /* ---------- 吸顶阴影 ---------- */
-            if ('IntersectionObserver' in window) {
-                var sentinel = document.querySelector('.sticky-sentinel');
-                new IntersectionObserver(function (entries) {
-                    toolbar.classList.toggle('is-stuck', !entries[0].isIntersecting);
-                }, { rootMargin: '-10px 0px 0px 0px' }).observe(sentinel);
+                updateThemeLabel();
             }
 
-            /* ---------- 滚动入场 ---------- */
-            if ('IntersectionObserver' in window && !reduceMotion) {
-                var revealEls = document.querySelectorAll('.reveal');
-                revealEls.forEach(function (el, i) {
-                    el.style.transitionDelay = Math.min((i % 3) * 70, 210) + 'ms';
-                });
-                var io = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('in');
-                            io.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
-                revealEls.forEach(function (el) { io.observe(el); });
-            } else {
-                document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
-            }
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            document.getElementById('mobileThemeBtn').addEventListener('click', toggleTheme);
+            updateThemeLabel();
 
-            /* ---------- 回到顶部 ---------- */
-            var toTop = document.getElementById('toTop');
-            var ticking = false;
-
-            function onScroll() {
-                if (ticking) return;
-                ticking = true;
-                requestAnimationFrame(function () {
-                    toTop.classList.toggle('show', window.pageYOffset > 600);
-                    ticking = false;
-                });
-            }
-
-            window.addEventListener('scroll', onScroll, { passive: true });
-            onScroll();
-
-            toTop.addEventListener('click', function () {
-                window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-            });
-
-            applyFilters();
+            /* 首次渲染 */
+            renderAll();
         })();
     </script>
 </body>

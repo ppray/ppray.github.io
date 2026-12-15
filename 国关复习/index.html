@@ -445,8 +445,8 @@
         </main>
 
         <footer>
-            共 21 份复习资料 · 按主题归类<br>
-            &copy; 2025 | 国关复习资料目录
+            共 <span id="docCount">29</span> 份复习资料 · 按主题归类<br>
+            &copy; 2025–2026 | 国关复习资料目录
         </footer>
     </div>
 
@@ -459,6 +459,8 @@
         // Live search over card titles/descriptions
         const searchBox = document.getElementById('searchBox');
         const cards = Array.from(document.querySelectorAll('.card'));
+        const docCountEl = document.getElementById('docCount');
+        if (docCountEl) docCountEl.textContent = cards.length;
         const sections = Array.from(document.querySelectorAll('[data-cat]'));
         const emptyState = document.getElementById('emptyState');
 
