@@ -12,32 +12,41 @@
 (() => {
   'use strict';
 
-  const DATA_URL = '/games/cloze-combo/bank.json';
-  const STORE_KEY = 'clozeCombo.v1';
+  const CFG = window.CLOZE_CONFIG || {};
+  const DATA_URL = CFG.dataUrl || '/games/cloze-combo/bank.json';
+  const STORE_KEY = CFG.storeKey || 'clozeCombo.v1';
   const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-'];
   const CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩';
-  const BASIC_N = 10;            // 随机混合一局的题数；单章通关 = 该章全部
+  const BASIC_N = CFG.basicN || 10;            // 随机混合一局的题数；单章通关 = 该章全部（或 CHAPTER_MAX 上限）
+  const CHAPTER_MAX = CFG.chapterMax || 0;
   const REVIEW_N = 10;
   const REVIEW_MAX = 40;
   const EXTRA_MS = 90000;
   const EXTRA_INTRO_MS = 900;
   const EXTRA_GATE = 0.8;        // 一次全对率达到它才开放加时赛
-  // 「跨境收付」上限：2023 年全年银行代客人民币跨境收付（含资本项目）52.3 万亿元
-  const L_MAX = Math.log10(52.3e12);
+  const COUNTER = Object.assign({
+    label: '跨境收付',
+    maxValue: 52.3e12,
+    maxText: '¥52.3万亿',
+    maxBanner: '追平 52.3 万亿元',
+    maxSub: '2023 年全年银行代客人民币跨境收付（含资本项目）',
+    milestones: [[4, '1 万元'], [6, '100 万元'], [8, '1 亿元'], [10, '100 亿元'], [12, '1 万亿元'], [13, '10 万亿元']],
+  }, CFG.counter || {});
+  const L_MAX = Math.log10(COUNTER.maxValue);
   const LEVEL_AT = [2.2, 4.4, 6.6, 8.8, 11, 13.2];
-  const MILESTONES = [[4, '1 万元'], [6, '100 万元'], [8, '1 亿元'], [10, '100 亿元'], [12, '1 万亿元'], [13, '10 万亿元']];
+  const MILESTONES = COUNTER.milestones;
   const COMBO_MARKS = [10, 20, 30, 50, 75, 100];
   const CHAPTER_COLORS = {
-    arcade: {
+    arcade: Object.assign({
       'gold-std': '#ffd23f', bretton: '#ff9f43', 'us-hegemony': '#ff4f6d', 'center-periphery': '#a77bff', 'fx-reserves': '#3b6bff',
       'fx-rate': '#ff7ab6', 'monetary-tools': '#2ec4ff', 'crisis-history': '#ff6b3d', fdi: '#7ed957', 'rmb-intl': '#3fdcb0',
       deglobalization: '#c58cff', regional: '#00c2a8', cycles: '#ffb3c7', addenda: '#9aa4ff',
-    },
-    scholar: {
+    }, CFG.chapterColors && CFG.chapterColors.arcade),
+    scholar: Object.assign({
       'gold-std': '#a8742a', bretton: '#8a5a2b', 'us-hegemony': '#8c3b3b', 'center-periphery': '#5b4a86', 'fx-reserves': '#2f4e86',
       'fx-rate': '#8c4b62', 'monetary-tools': '#2f6f86', 'crisis-history': '#9a4a2a', fdi: '#4f7a3a', 'rmb-intl': '#3f7a5a',
       deglobalization: '#6a4f86', regional: '#2f7a72', cycles: '#86566a', addenda: '#5a6286',
-    },
+    }, CFG.chapterColors && CFG.chapterColors.scholar),
   };
   // 两套风格的措辞：街机沿用 dopa-drill 的口吻，研学用考场上的说法
   const WORDS = {
@@ -129,7 +138,7 @@
   const extraCurve = (n) => 5.8 + 2.65 * (1 - Math.exp(-n / 6));
   const comboMult = (c) => 1 + Math.min(1, Math.max(0, c) / 20);
   function fmtMoney(L) {
-    if (L >= L_MAX - 1e-9) return '¥52.3万亿';
+    if (L >= L_MAX - 1e-9) return COUNTER.maxText;
     const v = Math.pow(10, L);
     if (v < 1e4) return '¥' + Math.round(v);
     const [unit, div] = v >= 1e12 ? ['万亿', 1e12] : v >= 1e8 ? ['亿', 1e8] : ['万', 1e4];
@@ -437,7 +446,7 @@
       const list = S.items.filter((it) => it.chapter === ch.id), m = list.filter((it) => isMastered(it.id)).length;
       return `<button type="button" class="ch-card${m === list.length && list.length ? ' all' : ''}" data-ch="${esc(ch.id)}" style="--c:${CHAPTER_COLORS[DB.skin][ch.id] || '#a77bff'}">
         <span class="ch-name">${esc(ch.label)}</span>
-        <span class="ch-meta">${list.length} 题${ch.papers ? ` · 模拟卷考过 ${ch.papers} 道题面` : ''}</span>
+        <span class="ch-meta">${list.length} 题${ch.papers ? ` · 模拟卷考过 ${ch.papers} 道题面` : (ch.desc ? ` · ${esc(ch.desc)}` : '')}</span>
         <span class="ch-bar"><i style="width:${list.length ? (m / list.length) * 100 : 0}%"></i></span>
         <span class="ch-num"><span>已掌握</span><b>${m}/${list.length}</b></span>
       </button>`;
@@ -462,7 +471,14 @@
   }
   function buildQueue(mode, chapterId) {
     if (mode === 'review') return DB.review.slice(-REVIEW_N).reverse().map((id) => S.byId.get(id)).filter(Boolean);
-    if (mode === 'chapter') return shuffle(S.items.filter((it) => it.chapter === chapterId));
+    if (mode === 'chapter') {
+      const list = S.items.filter((it) => it.chapter === chapterId);
+      if (CHAPTER_MAX > 0 && list.length > CHAPTER_MAX) {
+        const ranked = shuffle(list).sort((a, b) => (isMastered(a.id) - isMastered(b.id)) || (attempts(a.id) - attempts(b.id)));
+        return shuffle(ranked.slice(0, CHAPTER_MAX));
+      }
+      return shuffle(list);
+    }
     return pickMix();
   }
   const MODE_LABEL = { mix: '随机混合', review: '错题复习' };
@@ -615,8 +631,8 @@
     }
     bump(el.reserveBox);
     sound.correct(S.combo);
-    for (const [a, label] of MILESTONES) if (prevL < a && S.L >= a) milestone(`跨境收付突破 ${label}`);
-    if (prevL < L_MAX && S.L >= L_MAX) milestone('追平 52.3 万亿元', '2023 年全年银行代客人民币跨境收付（含资本项目）', 'gold');
+    for (const [a, label] of MILESTONES) if (prevL < a && S.L >= a) milestone(`${COUNTER.label}突破 ${label}`);
+    if (prevL < L_MAX && S.L >= L_MAX) milestone(COUNTER.maxBanner, COUNTER.maxSub, 'gold');
     if (COMBO_MARKS.includes(S.combo) || (S.combo > 100 && S.combo % 50 === 0)) comboParty();
     updateLevel(); updateHud();
     S.slot++; S.slotMiss = 0;
@@ -845,11 +861,11 @@
       <div><small>用时</small><b>${fmtClock(S.basicMs)}</b><i>目标 ${fmtClock(S.target)}${S.basicMs <= S.target ? ' · 达成' : ''}</i></div>
       <div><small>一次全对</small><b>${clean}/${basic.length}</b><i>${Math.round(S.firstRate * 100)}%</i></div>
       <div>${badge(nb.combo)}<small>最长连击</small><b>${S.maxCombo}</b><i>${W().ng} ${S.ng} 次</i></div>
-      <div>${badge(nb.L)}<small>跨境收付</small><b>${fmtMoney(S.L)}</b><i>${final ? '含加时赛' : '基本题'}</i></div>`;
+      <div>${badge(nb.L)}<small>${esc(COUNTER.label)}</small><b>${fmtMoney(S.L)}</b><i>${final ? '含加时赛' : '基本题'}</i></div>`;
     const oldBadge = $('#r-score-box .new'); if (oldBadge) oldBadge.remove();
     if (nb.score) $('#r-score-box').insertAdjacentHTML('beforeend', '<span class="new">新纪录</span>');
     const ex = $('#r-extra');
-    if (!final && S.canExtra) ex.innerHTML = `<button type="button" class="big-btn" id="r-go-extra">加时赛 · 90 秒<small>一次全对率 ${Math.round(S.firstRate * 100)}% 达标，跨境收付接着涨</small></button>`;
+    if (!final && S.canExtra) ex.innerHTML = `<button type="button" class="big-btn" id="r-go-extra">加时赛 · 90 秒<small>一次全对率 ${Math.round(S.firstRate * 100)}% 达标，${esc(COUNTER.label)}接着涨</small></button>`;
     else if (!final && S.mode === 'review') ex.innerHTML = '<span>错题复习不设加时赛，一次做对的题已移出错题本</span>';
     else if (!final) ex.innerHTML = `<span>一次全对率 ${Math.round(S.firstRate * 100)}%，到 80% 就能解锁 90 秒加时赛</span>`;
     else ex.innerHTML = '';

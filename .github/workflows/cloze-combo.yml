@@ -18,6 +18,9 @@ on:
       - "games/cloze-combo/bank/**"
       - "scripts/cloze-combo/**"
       - "国关复习/翟东升《货币与金融的国际政治经济学》复习笔记.html"
+      - "games/zhongte-cloze/overrides.mjs"
+      - "scripts/zhongte-cloze/**"
+      - "国关复习/《中国特色社会主义理论与实践（含经济）》人大题库答案.html"
   workflow_dispatch: {}
 
 permissions:
@@ -42,7 +45,9 @@ jobs:
           node-version: "20"
 
       - name: 校验并生成题库
-        run: node scripts/cloze-combo/build.mjs
+        run: |
+          node scripts/cloze-combo/build.mjs
+          node scripts/zhongte-cloze/build.mjs
 
       - name: 提交变更
         run: |
@@ -52,6 +57,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add games/cloze-combo/bank.json
+          git add games/cloze-combo/bank.json games/zhongte-cloze/bank.json
           git commit -m "chore(cloze-combo): 同步题库"
           git push

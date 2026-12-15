@@ -1711,6 +1711,12 @@
                     desc: '翟东升课程 10 套模拟卷 137 道题面全量挖空：名词挖定义关键词，简答与论述挖标准作答采分点。',
                     href: 'games/cloze-combo/', tag: '挖空刷题', formats: ['bank', 'interactive'], progressKey: 'cloze'
                 },
+                {
+                    id: 'zhongte-cloze', cat: 'games', icon: '🇨🇳', hl: true,
+                    title: '中特填空连击 · 258题踩分词挖空',
+                    desc: '人大《中国特色社会主义理论与实践（含经济）》258 题全量挖空：思政 206301 与 2025 新版经济按 A/B/C 分级通关。',
+                    href: 'games/zhongte-cloze/', tag: '挖空刷题', formats: ['bank', 'interactive'], progressKey: 'zhongteCloze'
+                },
                 // 11 卷纪年专题页游（折叠展示）
                 {
                     id: 'ch-fx-reserves', cat: 'games', chronicle: true, icon: '🏛️',
@@ -1978,6 +1984,13 @@
                         if (clozeDB.items[k] && clozeDB.items[k].last === 1) clozeDone++;
                     });
                 }
+                var zhongteClozeDB = safeJSON('clozeCombo.zhongte.v1', null);
+                var zhongteClozeDone = 0;
+                if (zhongteClozeDB && zhongteClozeDB.items && typeof zhongteClozeDB.items === 'object') {
+                    Object.keys(zhongteClozeDB.items).forEach(function (k) {
+                        if (zhongteClozeDB.items[k] && zhongteClozeDB.items[k].last === 1) zhongteClozeDone++;
+                    });
+                }
                 return {
                     zhongte: {
                         id: 'zhongte-258', name: '中特理论与实践（人大题库）',
@@ -1994,6 +2007,10 @@
                     cloze: {
                         id: 'cloze-combo', name: '填空连击 · 模拟卷全考点',
                         done: clozeDone, total: 159
+                    },
+                    zhongteCloze: {
+                        id: 'zhongte-cloze', name: '中特填空连击 · 258题',
+                        done: zhongteClozeDone, total: 258
                     },
                     quiz: {
                         id: 'quiz', name: '六门核心课 · 考点背诵助手',
@@ -2148,7 +2165,7 @@
                 }
                 bentoWrap.hidden = false;
 
-                var progOrder = ['zhongte', 'mfipe', 'icpe', 'cloze', 'quiz'];
+                var progOrder = ['zhongte', 'zhongteCloze', 'mfipe', 'icpe', 'cloze', 'quiz'];
                 var totalDone = 0;
                 var totalAll = 0;
                 var progRows = progOrder.map(function (k) {
