@@ -23,18 +23,12 @@ const MAX_BLANKS = 6;
 const CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩';
 
 const CHAPTERS = [
-  { id: 'sz-term-a', label: '思政名解 · A级必背', desc: '高频核心名词解释' },
-  { id: 'jj-term-a', label: '经济名解 · A级必背', desc: '经院核心名词解释' },
-  { id: 'sz-term-bc', label: '思政名解 · B/C级', desc: '拓展与基础概念' },
-  { id: 'jj-term-bc', label: '经济名解 · B/C级', desc: '拓展与基础概念' },
-  { id: 'sz-short-a', label: '思政简答 · A级必背', desc: '高频主干简答题' },
-  { id: 'jj-short-a', label: '经济简答 · A级必背', desc: '经院高频简答题' },
-  { id: 'sz-short-bc', label: '思政简答 · B/C级', desc: '拓展简答题' },
-  { id: 'jj-short-bc', label: '经济简答 · B/C级', desc: '拓展简答题' },
-  { id: 'sz-essay-a', label: '思政论述 · A级必背', desc: '核心论述题采分点' },
-  { id: 'jj-essay-a', label: '经济论述 · A级必背', desc: '经院核心论述题' },
-  { id: 'sz-essay-bc', label: '思政论述 · B级', desc: '进阶论述题' },
-  { id: 'jj-essay-bc', label: '经济论述 · B/C级', desc: '进阶论述题' },
+  { id: 'jj-term-a', label: '名词解释 · A级必背', desc: '经院核心名词解释' },
+  { id: 'jj-term-bc', label: '名词解释 · B/C级', desc: '拓展与基础概念' },
+  { id: 'jj-short-a', label: '简答题 · A级必背', desc: '经院高频简答题' },
+  { id: 'jj-short-bc', label: '简答题 · B/C级', desc: '拓展简答题' },
+  { id: 'jj-essay-a', label: '论述题 · A级必背', desc: '经院核心论述题' },
+  { id: 'jj-essay-bc', label: '论述题 · B/C级', desc: '进阶论述题' },
 ];
 
 // 领域核心词表（作为 kw-tag 无法直接对齐原文时的补充候选，按长度降序优先长词）
@@ -536,8 +530,8 @@ async function main() {
     return item;
   });
 
-  if (questions.length !== 258) {
-    errors.push(`源 HTML 解析题数为 ${questions.length}，应为 258`);
+  if (questions.length !== 126) {
+    errors.push(`源 HTML 解析题数为 ${questions.length}，应为 126`);
   }
 
   if (errors.length) {

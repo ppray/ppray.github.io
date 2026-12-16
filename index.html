@@ -1713,8 +1713,8 @@
                 },
                 {
                     id: 'zhongte-cloze', cat: 'games', icon: '🇨🇳', hl: true,
-                    title: '中特填空连击 · 258题踩分词挖空',
-                    desc: '人大《中国特色社会主义理论与实践（含经济）》258 题全量挖空：思政 206301 与 2025 新版经济按 A/B/C 分级通关。',
+                    title: '中特填空连击 · 经济新版 126 题挖空',
+                    desc: '人大《新时代中国特色社会主义理论与实践（经济）》新版 126 题全量挖空（覆盖原卷 130 题），按题型与 A/B/C 分级分 6 章通关。',
                     href: 'games/zhongte-cloze/', tag: '挖空刷题', formats: ['bank', 'interactive'], progressKey: 'zhongteCloze'
                 },
                 // 11 卷纪年专题页游（折叠展示）
@@ -1931,10 +1931,10 @@
                 // --- 思政 · 哲学与写作 (4) ---
                 {
                     id: 'zhongte-258', cat: 'general', icon: '🇨🇳', hl: true, badge: '新上架',
-                    title: '中国特色社会主义理论与实践（含经济）· 人大精简题库',
-                    desc: '整合思政公共课版（206301）与 2025 新版经济版，475 题精简为 258 题，支持双版筛选、A/B/C 分级与背诵模式。',
+                    title: '新时代中国特色社会主义理论与实践（经济）· 新版题库',
+                    desc: '仅保留经济新版全套（原卷 130 题，卷内 4 组近义双考合并为 126 题），支持题型、A/B/C 分级筛选与背诵模式。',
                     href: '%E5%9B%BD%E5%85%B3%E5%A4%8D%E4%B9%A0/%E3%80%8A%E4%B8%AD%E5%9B%BD%E7%89%B9%E8%89%B2%E7%A4%BE%E4%BC%9A%E4%B8%BB%E4%B9%89%E7%90%86%E8%AE%BA%E4%B8%8E%E5%AE%9E%E8%B7%B5%EF%BC%88%E5%90%AB%E7%BB%8F%E6%B5%8E%EF%BC%89%E3%80%8B%E4%BA%BA%E5%A4%A7%E9%A2%98%E5%BA%93%E7%AD%94%E6%A1%88.html',
-                    tag: '258题 · 背诵版', formats: ['bank'], progressKey: 'zhongte'
+                    tag: '126题 · 背诵版', formats: ['bank'], progressKey: 'zhongte'
                 },
                 {
                     id: 'zrbzf-guide', cat: 'general', icon: '🧠',
@@ -1993,8 +1993,8 @@
                 }
                 return {
                     zhongte: {
-                        id: 'zhongte-258', name: '中特理论与实践（人大题库）',
-                        done: Array.isArray(zhongteArr) ? zhongteArr.length : 0, total: 258
+                        id: 'zhongte-258', name: '中特理论与实践（经济新版）',
+                        done: Array.isArray(zhongteArr) ? Math.min(zhongteArr.length, 126) : 0, total: 126
                     },
                     mfipe: {
                         id: 'mfipe-notes', name: '货币金融 IPE · 复习笔记',
@@ -2009,8 +2009,8 @@
                         done: clozeDone, total: 159
                     },
                     zhongteCloze: {
-                        id: 'zhongte-cloze', name: '中特填空连击 · 258题',
-                        done: zhongteClozeDone, total: 258
+                        id: 'zhongte-cloze', name: '中特填空连击 · 126题',
+                        done: Math.min(zhongteClozeDone, 126), total: 126
                     },
                     quiz: {
                         id: 'quiz', name: '六门核心课 · 考点背诵助手',
