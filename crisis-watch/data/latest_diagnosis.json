@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-18 00:52",
- "drawdown": -0.0769,
+ "generated": "2026-12-19 00:46",
+ "drawdown": -0.0664,
  "diagnosis": "generic",
  "confidence": 0.0,
  "scores": {
@@ -10,9 +10,9 @@
   "inflation_energy": 0.0
  },
  "evidence": [
-  "SPY 距高点回撤 -7.7%(高点 2026-10-06)",
+  "SPY 距高点回撤 -6.6%(高点 2026-10-06)",
   "回撤未达危机级别(-12%),以下信号仅作日常监测参考",
   "[financial +1] 信用利差走阔(HYG-IEF -3.3%)",
-  "[financial +1] 资金避险涌入国债(TLT +5.1%)"
+  "[financial +1] 资金避险涌入国债(TLT +4.8%)"
  ]
 }
